@@ -1,0 +1,129 @@
+.gitignore
+  s_1e767d4cffb7d1::t_d5cbedf99bd3b2 1-60
+.vsdlc/workspace.toml
+  s_1e767d4cffb7d1::t_65719baf0bffa3 1-41
+.worktreeinclude
+  s_1e767d4cffb7d1::t_0690b4c3cb76ca 1-36
+AGENTS.md
+  s_1e767d4cffb7d1::t_cafca26bb18e53 1-85
+CLAUDE.md
+  s_1e767d4cffb7d1::t_bc9adba1261620 1-85
+README.md
+  s_1e767d4cffb7d1::t_fb114f51e6053b 1-47
+_bmad/custom/.gitignore
+  s_1e767d4cffb7d1::t_58308972859f18 1
+_bmad/custom/_shared/architecture-spine-authority.md
+  s_1e767d4cffb7d1::t_7e303de124766f 1-8
+_bmad/custom/_shared/build-completion-story-and-last-planned.md
+  s_1e767d4cffb7d1::t_085c9894136409 1-67
+_bmad/custom/_shared/design-auditor-layer.md
+  s_1e767d4cffb7d1::t_71e75cf8161dfb 1-196
+_bmad/custom/_shared/design-contract.md
+  s_1e767d4cffb7d1::t_d24c2f4f63b754 1-90
+_bmad/custom/_shared/design-coverage.md
+  s_1e767d4cffb7d1::t_0021c44bcd26fc 1-145
+_bmad/custom/_shared/design-level-check.md
+  s_1e767d4cffb7d1::t_06e34885b9fcfd 1-65
+_bmad/custom/_shared/design-review.md
+  s_1e767d4cffb7d1::t_071dc0d16c1ade 1-176
+_bmad/custom/_shared/design-start-check.md
+  s_1e767d4cffb7d1::t_0017c6b6c577c5 1-166
+_bmad/custom/_shared/flow-stage-map.md
+  s_1e767d4cffb7d1::t_d00f473d26f70a 1-27
+_bmad/custom/_shared/parent-context-inputs.md
+  s_1e767d4cffb7d1::t_e6dcb51d7b5e80 1-125
+_bmad/custom/_shared/quick-flow-route-recommendation.md
+  s_1e767d4cffb7d1::t_493dd75dbfb864 1-51
+_bmad/custom/_shared/spec-folder-inputs.md
+  s_1e767d4cffb7d1::t_a325d05f013c07 1-55
+_bmad/custom/_shared/story-ad-traceability.md
+  s_1e767d4cffb7d1::t_100e773b7093eb 1-6
+_bmad/custom/_shared/story-size-rubric.md
+  s_1e767d4cffb7d1::t_558725995b8a5a 1-78
+_bmad/custom/bmad-agent-architect.toml
+  s_1e767d4cffb7d1::t_e40204777d3658 1-14
+_bmad/custom/bmad-agent-dev.toml
+  s_1e767d4cffb7d1::t_3f8507224b62d4 1-25
+_bmad/custom/bmad-agent-pm.toml
+  s_1e767d4cffb7d1::t_29bb059d8d21ab 1-28
+_bmad/custom/bmad-agent-ux-designer.toml
+  s_1e767d4cffb7d1::t_3c251380b6e0fe 1-13
+_bmad/custom/bmad-architecture.toml
+  s_1e767d4cffb7d1::t_e0a6914efc65c5 1-40
+_bmad/custom/bmad-brainstorming.toml
+  s_1e767d4cffb7d1::t_af3bc8926922ea 1-7
+_bmad/custom/bmad-build-auto.toml
+  s_1e767d4cffb7d1::t_d8540b0e0171ad 1-70
+_bmad/custom/bmad-build.toml
+  s_1e767d4cffb7d1::t_b2c098a350d747 1-65
+_bmad/custom/bmad-code-review.toml
+  s_1e767d4cffb7d1::t_794472e03e4714 1-32
+_bmad/custom/bmad-correct-course.toml
+  s_1e767d4cffb7d1::t_4c389f83e10d94 1-49
+_bmad/custom/bmad-create-epics-and-stories.toml
+  s_1e767d4cffb7d1::t_94e570fd66c84b 1-26
+_bmad/custom/bmad-deep-recon.toml
+  s_1e767d4cffb7d1::t_5e64022dace515 1-7
+_bmad/custom/bmad-forge-idea.toml
+  s_1e767d4cffb7d1::t_76084532a135eb 1-7
+_bmad/custom/bmad-prd.toml
+  s_1e767d4cffb7d1::t_bdcc16cda84d37 1-24
+_bmad/custom/bmad-prfaq.toml
+  s_1e767d4cffb7d1::t_5f965c3a6985e7 1-7
+_bmad/custom/bmad-product-brief.toml
+  s_1e767d4cffb7d1::t_5ae19caa3eb186 1-14
+_bmad/custom/bmad-project-context.toml
+  s_1e767d4cffb7d1::t_6e77be7b202696 1-7
+_bmad/custom/bmad-qa-generate-e2e-tests.toml
+  s_1e767d4cffb7d1::t_2a6bb4e87e0dbf 1-7
+_bmad/custom/bmad-retrospective.toml
+  s_1e767d4cffb7d1::t_0cbd584147aaae 1-7
+_bmad/custom/bmad-spec.toml
+  s_1e767d4cffb7d1::t_7eb9104137dbad 1-30
+_bmad/custom/bmad-sprint-planning.toml
+  s_1e767d4cffb7d1::t_c824fabc26e053 1-23
+_bmad/custom/bmad-tea.toml
+  s_1e767d4cffb7d1::t_07fc6d1573e1db 1-13
+_bmad/custom/bmad-testarch-atdd.toml
+  s_1e767d4cffb7d1::t_b410684b8b5f08 1-7
+_bmad/custom/bmad-testarch-automate.toml
+  s_1e767d4cffb7d1::t_94e3c412c101f7 1-7
+_bmad/custom/bmad-testarch-ci.toml
+  s_1e767d4cffb7d1::t_e89f3f5fd5c514 1-7
+_bmad/custom/bmad-testarch-framework.toml
+  s_1e767d4cffb7d1::t_85f5dde793d7ba 1-7
+_bmad/custom/bmad-testarch-nfr.toml
+  s_1e767d4cffb7d1::t_436a8faeee22db 1-7
+_bmad/custom/bmad-testarch-test-design.toml
+  s_1e767d4cffb7d1::t_14259b4dec41f9 1-19
+_bmad/custom/bmad-testarch-test-review.toml
+  s_1e767d4cffb7d1::t_2f1b430c142c44 1-7
+_bmad/custom/bmad-testarch-trace.toml
+  s_1e767d4cffb7d1::t_8bb127462f34fe 1-7
+_bmad/custom/bmad-ux.toml
+  s_1e767d4cffb7d1::t_15fd57f3a02589 1-22
+_bmad/custom/config.example.toml
+  s_1e767d4cffb7d1::t_79caebabdf224d 1-11
+_bmad/custom/config.toml
+  s_1e767d4cffb7d1::t_41de0028fc9b4b 1-7
+_bmad/custom/config.user.example.toml
+  s_1e767d4cffb7d1::t_9fa10ca6edf64b 1-9
+ai-by-teammosaic-t2.code-workspace
+  s_1e767d4cffb7d1::t_257f3c3ae4adfa 1-19
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d8226e6a89f3d72f1eb5a0f859d1fb93a8c677f6",
+  "prompts": {},
+  "sessions": {
+    "s_1e767d4cffb7d1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "75d8df13-36f4-4390-9b73-56669eed12d7",
+        "model": "unknown"
+      },
+      "human_author": "Aliaksandr Krapiuny <Aliaksandr.Krapiuny@ventionteams.com>"
+    }
+  }
+}
