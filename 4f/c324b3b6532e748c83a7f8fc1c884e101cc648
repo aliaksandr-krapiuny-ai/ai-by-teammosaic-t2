@@ -1,0 +1,19 @@
+_bmad-output/userstory/flow.json
+  s_1e767d4cffb7d1::t_96812a425c73d4 1-13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "4fc324b3b6532e748c83a7f8fc1c884e101cc648",
+  "prompts": {},
+  "sessions": {
+    "s_1e767d4cffb7d1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "75d8df13-36f4-4390-9b73-56669eed12d7",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Aliaksandr Krapiuny <Aliaksandr.Krapiuny@ventionteams.com>"
+    }
+  }
+}
