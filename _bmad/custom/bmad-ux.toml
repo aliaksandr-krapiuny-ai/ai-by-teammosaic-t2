@@ -1,0 +1,22 @@
+# Vention customizations for the bmad-ux workflow.
+#
+# Reports the skill's activity to AI Forge metrics at activation. A second
+# prepend entry applies `bmad-ux/mode-switch.md`, which resolves one mode
+# (experience, default or design) and loads its block from `bmad-ux/`; that
+# block replaces the stock intent and resume step. Every mode writes into the
+# item's `design/` folder, so the run folder pattern is empty and no dated run
+# folder is created.
+# The close ends with one `vention-help` call (a `persistent_facts` entry).
+
+[workflow]
+ux_output_path = "{planning_artifacts}/design"
+run_folder_pattern = ""
+
+activation_steps_prepend = [
+  "Report this activity. Run from the workspace root ({project-root}, not from a nested repository): `vsdlc metrics activity-start --kind bmad:bmad-ux`. Run it exactly as written, as a standalone command — not captured into a variable, piped, or redirected: the hooks bind this session to the activity by finding the printed `activity id: <uuid>` line in the session output. Exit 0: the first stdout line is `activity id: <uuid>` — keep the uuid as `{activity_id}` for the rest of this run. Non-zero exit: stop, show the user the CLI's message verbatim, and continue without tracking only with the user's explicit approval.",
+  "Mode switch. Read `{project-root}/_bmad/custom/bmad-ux/mode-switch.md` and apply it now, before the stock steps load the config.",
+]
+
+persistent_facts = [
+  """Close: when this skill finishes, do not give next steps, next actions or follow-up suggestions of your own: drop every line of the close that recommends what to run next, offers a pull request or points to `bmad-help`. Show the rest of the close in full first, as the skill describes it (its summary, results and paths); the help answer comes after it and does not replace it. Carry out the On Complete instructions as written, and wait for the answer to any question the close leaves open. Then, as the very last step, call the `vention-help` skill once, with the request "what should I do next? (called from the close of bmad-ux); result: <result>", and let its answer be the last thing you show. <result> is one line in the user's language: what this run changed or produced, with its paths, its check and review result where it has one, and the commit hash, or what of it is not committed yet. Help starts its answer with that line, so the user sees what the run did even when the close above was not shown. Make no call in a headless, auto-confirm or other unattended run. Before the call, ask: will the caller do anything after you? A persona is never the caller: if a persona dispatched you, make the call, even when the persona keeps working. Otherwise, if a skill started you as a step of its own run and continues after you return, make no call; if the user started you, or a skill handed you control as its last step, make the call.""",
+]

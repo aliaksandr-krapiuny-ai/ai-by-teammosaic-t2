@@ -1,0 +1,60 @@
+# VENTION-SDLC-MANAGED:BEGIN
+#
+# Everything between BEGIN / END is framework-managed and rewritten on every
+# `vsdlc install`. Add your team's ignore rules OUTSIDE these markers — they
+# will be preserved byte-for-byte across upgrades. To track a file the block
+# ignores, add a `!` rule below the END marker (e.g. `!/.claude/settings.json`);
+# for a file in an ignored folder, re-include the folder (e.g. `!/.cursor/rules/`).
+#
+# --- per-developer state (R3 — never committed) -------------------------
+/.vsdlc/workspace.local.toml
+/.vsdlc/telemetry/
+/.vsdlc/metrics/
+/.vsdlc/.lock
+/.vsdlc/custom/*.user.toml
+/.mcp.json
+/.vscode
+/.mise.toml
+/skills-lock.json
+/.vsdlc/team-skill-sources.json
+# --- framework-owned IDE config (R10 watched paths) ---------------------
+# Contents, not the folders: git never re-includes a file under an ignored folder.
+/.claude/settings.json
+/.claude/settings.local.json
+/.claude/CLAUDE.md
+/.claude/*-bak
+/.claude/skills/
+/.claude/worktrees/
+/.claude/agent-memory-local/
+/.claude/scheduled_tasks.lock
+/.cursor/*
+/.codex/*
+/.gemini/*
+/.github/*
+/.agents/*
+/.vsdlc/scripts/
+# --- BMAD module workspace (framework-managed — see the carve-out below) -
+/_bmad/*
+# --- team-committable BMAD customizations (R11) -------------------------
+# Deny-all, then allow-list — order matters, last match wins.
+# Docs → How-To Guides → Customizing BMAD skills.
+!/_bmad/custom/
+/_bmad/custom/*
+!/_bmad/custom/.gitignore
+!/_bmad/custom/*.toml
+/_bmad/custom/*.user.toml
+!/_bmad/custom/_shared/
+/_bmad-vention/
+/_bmad-output/.cache/
+/_bmad-output/**/*.lock
+/.playwright-cli/
+/.playwright/
+# --- scratch / OS noise -------------------------------------------------
+# transient BMAD custom-source mirror (removed in `finally`; ignored on crash)
+/.vsdlc-bmad-src-*/
+*.log
+.DS_Store
+*.tmp
+*.bak
+/sources/
+# VENTION-SDLC-MANAGED:END

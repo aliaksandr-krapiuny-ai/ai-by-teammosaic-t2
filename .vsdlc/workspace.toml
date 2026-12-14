@@ -1,0 +1,41 @@
+# vsdlc reformats this file on every install; user comments are NOT
+# preserved inside the framework-managed tables ([framework], [workspace],
+# [forge], [codegraph], [git], [adapters]). Add custom annotations OUTSIDE these
+# tables (e.g. at the end of the file under a custom top-level table) to retain them.
+
+[framework]
+package = "@vention/sdlc"
+version = "0.6.1"
+
+[forge]
+workspace_id = "ai-by-teammosaic-t2"
+
+[codegraph]
+enabled = "off"
+
+[design]
+source = "other"
+
+[git]
+archive_gate = "draft"
+base_branches = "repository-default"
+
+[workspace]
+engine = "bmad"
+layout = "nested"
+name = "ai-by-teammosaic-t2"
+type = "multi-repo"
+
+  [[workspace.repos]]
+  url = "https://github.com/aliaksandr-krapiuny-ai/forge-first-project"
+
+[adapters.issue-tracker]
+base_url = "https://forge-first-project.youtrack.cloud"
+project_key = "FF"
+type = "youtrack"
+
+  [adapters.issue-tracker.type_map]
+  bug = [ "Bug" ]
+  epic = [ "Epic" ]
+  initiative = [ "Initiative" ]
+  userstory = [ "User Story" ]

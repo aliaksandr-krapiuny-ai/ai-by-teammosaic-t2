@@ -1,0 +1,30 @@
+# Vention customizations for the bmad-spec workflow.
+#
+# Reports the skill's activity to AI Forge metrics at activation. Resolves the
+# flow's ticket folder and planning-artifacts folder from the bmm config, since
+# bmad-spec itself resolves only core values, and writes the spec folder into
+# the ticket folder, next to planning-artifacts, so the spec is archived with
+# the flow. Gets the parent's planning documents and the design layers up to the
+# nearest Initiative through the shared parent-context rule
+# (`_shared/parent-context-inputs.md`) and keeps them as adopted companions;
+# missing parent requirements stop the run (interactive asks, headless returns
+# blocked). Lets a headless run break the spec into stories when its invocation
+# explicitly asks for an autonomous breakdown.
+# The close ends with one `vention-help` call (the last `persistent_facts` entry).
+
+[workflow]
+spec_output_path = "{output_folder}/{ticket_folder}/specs"
+
+activation_steps_prepend = [
+  "Report this activity. Run from the workspace root ({project-root}, not from a nested repository): `vsdlc metrics activity-start --kind bmad:bmad-spec`. Run it exactly as written, as a standalone command — not captured into a variable, piped, or redirected: the hooks bind this session to the activity by finding the printed `activity id: <uuid>` line in the session output. Exit 0: the first stdout line is `activity id: <uuid>` — keep the uuid as `{activity_id}` for the rest of this run. Non-zero exit: stop, show the user the CLI's message verbatim, and continue without tracking only with the user's explicit approval.",
+]
+
+activation_steps_append = [
+  "Resolve the flow's folders before the operation begins: take `ticket_folder` and `planning_artifacts` from `{project-root}/_bmad/bmm/config.yaml`, expanding `{project-root}` and `{ticket_folder}` by that file's own rules. Those resolved values are what `{ticket_folder}` and `{planning_artifacts}` mean everywhere in this skill's customization. `spec_output_path` is the ticket folder's `specs/`, a sibling of `planning-artifacts/` — never write the spec folder inside `{planning_artifacts}`.",
+  "Read `{project-root}/_bmad/custom/_shared/parent-context-inputs.md` and apply it.",
+]
+
+persistent_facts = [
+  "Story Breakdown stays interactive-only with one exception: when the invocation explicitly asks for an autonomous story breakdown, run it in headless mode too, without a human. Propose the stories yourself, one per independently reviewable slice, and log each one to `.memlog.md` as a `decision` with its reason. Set `spec_checkpoint` and `done_checkpoint` to `false` and leave `invoke_dev_with` empty unless the invocation says otherwise — there is no human to capture them from. Check the file against the stories schema and log the verdict, as the section requires, and list `stories.yaml` in the headless `files`. On a spec update with such a request, when `stories.yaml` exists and a story no longer matches the updated spec, re-run the breakdown the same way instead of offering it, following the schema's update semantics. Without such a request, a headless run still never breaks the spec into stories.",
+  """Close: when this skill finishes, do not give next steps, next actions or follow-up suggestions of your own: drop every line of the close that recommends what to run next, offers a pull request or points to `bmad-help`. Show the rest of the close in full first, as the skill describes it (its summary, results and paths); the help answer comes after it and does not replace it. Carry out the On Complete instructions as written, and wait for the answer to any question the close leaves open. Then, as the very last step, call the `vention-help` skill once, with the request "what should I do next? (called from the close of bmad-spec); result: <result>", and let its answer be the last thing you show. <result> is one line in the user's language: what this run changed or produced, with its paths, its check and review result where it has one, and the commit hash, or what of it is not committed yet. Help starts its answer with that line, so the user sees what the run did even when the close above was not shown. Make no call in a headless, auto-confirm or other unattended run. Before the call, ask: will the caller do anything after you? A persona is never the caller: if a persona dispatched you, make the call, even when the persona keeps working. Otherwise, if a skill started you as a step of its own run and continues after you return, make no call; if the user started you, or a skill handed you control as its last step, make the call.""",
+]

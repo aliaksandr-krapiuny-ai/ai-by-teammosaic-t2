@@ -1,0 +1,19 @@
+{
+  "folders": [
+    {
+      "path": "."
+    },
+    {
+      "path": "sources/forge-first-project"
+    }
+  ],
+  "settings": {
+    "git.autoRepositoryDetection": true,
+    "git.repositoryScanMaxDepth": 0,
+    "files.exclude": {
+      "sources": {
+        "when": "ai-by-teammosaic-t2.code-workspace"
+      }
+    }
+  }
+}

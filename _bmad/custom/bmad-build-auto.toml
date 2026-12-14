@@ -1,0 +1,70 @@
+# Vention customizations for the upstream bmad-build-auto workflow.
+#
+# The upstream worker remains unchanged. This overlay supplies target-repository
+# preflight against the remote for one or more repositories (each upstream
+# version-control step runs in every target), the story's spec checkpoint,
+# architecture authority, and AI Forge metrics reporting: the skill's activity at
+# activation and the `build-completed` fact when the run ends `done`.
+# Which story that fact names and whether it is the last planned one come from
+# the shared completion rules (`_shared/build-completion-story-and-last-planned.md`).
+# The parent ticket's planning documents, and the design layers (`EXPERIENCE.md`,
+# `DESIGN.md`) of the ticket's own `design/` folder and of every ticket above it
+# up to the nearest Initiative (walked by the `vention-parent-context` capability),
+# come from the shared parent-context rule
+# (`_shared/parent-context-inputs.md`): a spec folder's `SPEC.md` and companions
+# are reused and passed to the implementer through the dev spec's `context:`, a
+# direct build records what it found in its dev spec, and missing parent
+# requirements HALT the run `blocked`.
+# Then the start check of implementation: `_shared/design-start-check.md`.
+# Adds the `design-auditor` layer to the review (`review_layers`; this skill
+# has no routes; layers merge by `id`), read from
+# `_shared/design-auditor-layer.md` as in `bmad-code-review`; a persistent fact defers a finding that changes a design
+# file, by that file's § Design-file findings. Design files are read-only here:
+# a departure of the code from one is an open deviation line in the spec
+# (`_shared/design-coverage.md` § Design deviations), listed in `## Auto Run Result`.
+# Every spec of a story with the PBI's own `DESIGN.md` carries a
+# `## Design Coverage` table that maps each row id in scope to an Execution step
+# (`_shared/design-coverage.md`), checked at the READY-FOR-DEVELOPMENT GATE;
+# § Before code of that file HALTs the run before its first code edit on an
+# unmapped row.
+
+[workflow]
+
+activation_steps_prepend = [
+  "Keep `{project-root}` as the workspace root for the entire run. Resolve the target Git repositories — one or more — from the invocation and existing local story/spec context before source mutation: every repository the requested change has to modify. In a multi-repo workspace, use `.vsdlc/workspace.toml` and the local checkout layout to validate each target; do not query an issue tracker. If a target is missing, ambiguous, or outside the configured workspace, use the upstream HALT protocol with status `blocked` and the exact target-resolution condition. Do not ask the user to restart from another directory and do not change `{project-root}`. Bind the resolved absolute paths as `target_repo_roots` (one entry per repository; `target_repo_root` below means each of them in turn). Run `git fetch origin` in every `target_repo_root` first and judge its branch against the remote, not only against local refs; a failed fetch HALTs `blocked` with condition `could not fetch origin` and the repository. Perform the upstream version-control sanity check in every `target_repo_root`, and also HALT `blocked` before source mutation when its branch is `main` or `master`, detached, or does not match the workspace branch when the workspace is a separate Git repository. When the only blocking condition is that a clean `target_repo_root` sits on its default branch while the workspace branch is a non-default branch, offer in the HALT report to create and switch to a branch named exactly like the workspace branch from `origin/<default branch>` (never from a local default branch that may be behind it); create it only after explicit user confirmation, then repeat this preflight. Also HALT `blocked` before source mutation when `origin/<current branch>` has commits the current branch lacks, or when the current branch has no commits of its own beyond `origin/<default branch>` (`git rev-list --count origin/<default branch>..HEAD` is 0) while `origin/<default branch>` has commits it lacks: name the repository, the branch and the number of missing commits, offer in the HALT report to fast-forward to that remote branch, do it only after explicit user confirmation, then repeat this preflight. Resolve `<default branch>` per repository with `git symbolic-ref refs/remotes/origin/HEAD`. Never stash, clean, or otherwise switch branches to work around a HALT. The one exception: when the invocation explicitly asks you to create the task branches, a clean target that is detached or on its default branch is not a HALT — create the task branch in it as the invocation says, under the name it gives or by the rule it gives for getting that name, then repeat this preflight. A target discovered only during planning or implementation goes through this same resolution and check before its first edit.",
+  "Report this activity. Run from the workspace root ({project-root}, not from a nested repository): `vsdlc metrics activity-start --kind bmad:bmad-build-auto`. Run it exactly as written, as a standalone command — not captured into a variable, piped, or redirected: the hooks bind this session to the activity by finding the printed `activity id: <uuid>` line in the session output. Exit 0: the first stdout line is `activity id: <uuid>` — keep the uuid as `{activity_id}` for the rest of this run. Non-zero exit: HALT with status `blocked` and blocking condition `metrics activity could not be started: <the CLI's message verbatim>`.",
+  "Read optional architecture context per the architecture-spine-authority fact before planning or implementation; cite its decision IDs when the change implements them. Missing architecture is non-blocking.",
+]
+
+persistent_facts = [
+  "file:{project-root}/_bmad/custom/_shared/architecture-spine-authority.md",
+  "file:{project-root}/_bmad/custom/_shared/story-ad-traceability.md",
+  """Read-only design files: this run never edits a design file (a `DESIGN.md`, an `EXPERIENCE.md`, a design index, a `design-system-inventory.md` or an old-format UX document), in its plan, its code, a spec amendment or a loopback, or to apply a review finding or a deferred item: only the Design stage changes one, `bmad-ux`, and `vention-design-index` for a design index. When the code departs from a design file, or a design file would have to change to match the code, write the open form of § Design deviations of `{project-root}/_bmad/custom/_shared/design-coverage.md`, ``- Open design deviation: `<row>` — <reason>``, never the approved form, and list each such line, and each line a review patch reverted to the design, under `## Auto Run Result`, on a line of its own apart from the deferred items.""",
+  """Design coverage: when this run writes or re-derives the spec, read `{project-root}/_bmad/custom/_shared/design-coverage.md` and apply § When it applies; when it applies, write the spec's `## Design Coverage` table by that file, and check it in step 2's self-review and its READY-FOR-DEVELOPMENT GATE by its § The READY review, again whenever `## Tasks & Acceptance` changes. Right before the first code edit, also for a spec that arrived `ready-for-dev` or `in-progress`, apply its § Before code.""",
+  """Design files in triage: apply § Design-file findings of `{project-root}/_bmad/custom/_shared/design-auditor-layer.md`, with the route of its § Autonomous implementation: `defer`. Before the commit, write in the spec's `## Implementation Notes` the `- <layer> checked:` line of each design layer that ran, as § Checked parts of that file says.""",
+  "The workspace root and the target repositories (`target_repo_roots`) have separate responsibilities. Keep config, planning/implementation artifacts, the spec, metrics state, and `.vsdlc` hook commands under `{project-root}`. Perform codebase investigation, source edits, tests, and every upstream version-control operation in the target repository it concerns. Pass the workspace root, every target repository and this split explicitly to every implementation or review subagent. Never commit framework artifacts from the workspace repository as part of a target-repository commit.",
+  "With more than one target repository, run each upstream single-repository version-control step in every target repository. Capture `baseline_revision` per repository: record the first repository's value in `baseline_revision` and every repository's value in a `baseline_revisions` map of repository path to revision in the spec frontmatter; a target added later records its baseline before its first edit. Stage the review diff as one file: the concatenation of every repository's unified diff from its own baseline, untracked files included, each section headed by the repository path. At finalization, commit separately in each repository that changed, with the same commit message, and verify every target repository is clean. The story stays one story: one review, one size, one completion.",
+  "Write every path in the spec relative to the workspace root or to a `target_repo_root`, and make clear which root a path starts from; keep the spec template's own placeholders as they are. Never write an absolute checkout path: the spec is committed and read on other machines.",
+]
+
+activation_steps_append = [
+  "Read `{project-root}/_bmad/custom/_shared/parent-context-inputs.md` and apply it.",
+  "Read `{project-root}/_bmad/custom/_shared/design-start-check.md` and apply it, before any planning or code.",
+]
+
+on_complete = '''
+Report the completed build as a `build-completed` fact. First read `_bmad/custom/_shared/build-completion-story-and-last-planned.md` from the workspace root and apply its "When to report" rules to this run's terminal status: if this run sends nothing, print the not-sent line it describes and stop here.
+
+1. Read `_bmad/custom/_shared/story-size-rubric.md` from the workspace root and classify the whole shipped change of the story as exactly one of `small`, `medium`, or `large`: the diff from `baseline_revision` to the current HEAD, or — with several target repositories — every repository's diff from its entry in `baseline_revisions`, judged together as one change. On a follow-up review pass, the baselines still hold the first pass's values, because the follow-up pass skips the step that captures them: the diff covers the whole story, the first pass's work plus any review patches.
+
+2. Apply the same shared file's "Which story, and whether it was the last planned" rules: they give the story for `--story` and decide whether to add `--last-planned`.
+
+3. Run from the workspace root ({project-root}, not from a nested repository): `vsdlc metrics fact build-completed --activity-id {activity_id} --story "<the story the shared rules gave>" --size <small|medium|large> [--last-planned]`.
+   Exit 0: nothing to capture. Non-zero exit: because this workflow runs unattended, do not ask the user, and do not start a new activity to get another id, even when the CLI's message suggests it — HALT with status `blocked` and blocking condition `metrics fact could not be sent: <the CLI's message verbatim>`; re-running the same command later, with the same activity id, is safe.
+'''
+
+[[workflow.review_layers]]
+id = "design-auditor"
+name = "Design Auditor"
+when = "Only when § When of `{project-root}/_bmad/custom/_shared/design-auditor-layer.md` lets the layer run: read that file and apply § When, saying its skip line when it drops the layer."
+instruction = "Read `{project-root}/_bmad/custom/_shared/design-auditor-layer.md` yourself (it is this layer's own instruction, not a reviewer instruction file) and follow its § Instruction, with the diff at `{diff_file}`."

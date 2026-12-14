@@ -1,0 +1,7 @@
+# Vention customizations for the bmad-testarch-trace workflow.
+# Reports the skill's activity to AI Forge metrics at activation.
+
+[workflow]
+activation_steps_prepend = [
+  "Report this activity. Run from the workspace root ({project-root}, not from a nested repository): `vsdlc metrics activity-start --kind bmad:bmad-testarch-trace`. Run it exactly as written, as a standalone command — not captured into a variable, piped, or redirected: the hooks bind this session to the activity by finding the printed `activity id: <uuid>` line in the session output. Exit 0: the first stdout line is `activity id: <uuid>` — keep the uuid as `{activity_id}` for the rest of this run. Non-zero exit: stop, show the user the CLI's message verbatim, and continue without tracking only with the user's explicit approval.",
+]

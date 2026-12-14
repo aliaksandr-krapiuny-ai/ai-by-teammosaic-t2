@@ -1,0 +1,19 @@
+# Vention customizations for the bmad-testarch-test-design workflow.
+#
+# Reports the skill's activity to AI Forge metrics at activation. Points the skill at the spec
+# folder a planning run leaves behind, which it has no knowledge of on its own, so that the spec,
+# every companion it lists and its story records all reach the test design.
+# The close ends with one `vention-help` call (the last `persistent_facts` entry).
+
+[workflow]
+activation_steps_prepend = [
+  "Report this activity. Run from the workspace root ({project-root}, not from a nested repository): `vsdlc metrics activity-start --kind bmad:bmad-testarch-test-design`. Run it exactly as written, as a standalone command — not captured into a variable, piped, or redirected: the hooks bind this session to the activity by finding the printed `activity id: <uuid>` line in the session output. Exit 0: the first stdout line is `activity id: <uuid>` — keep the uuid as `{activity_id}` for the rest of this run. Non-zero exit: stop, show the user the CLI's message verbatim, and continue without tracking only with the user's explicit approval.",
+]
+
+activation_steps_append = [
+  "Read `{project-root}/_bmad/custom/_shared/spec-folder-inputs.md` and apply it before loading context. **No spec folder found:** continue exactly as you would without this step, and say nothing about it. **A spec folder found:** the files that rule resolves are project artifacts of this run — read every one of them, the companions included, and treat them as requirements input alongside whatever else the mode you are in calls for. Mode detection, prerequisites, `epic_num` and every output path stay as they are; a scope the user named explicitly still wins.",
+]
+
+persistent_facts = [
+  """Close: when this skill finishes, do not give next steps, next actions or follow-up suggestions of your own: drop every line of the close that recommends what to run next, offers a pull request or points to `bmad-help`. Show the rest of the close in full first, as the skill describes it (its summary, results and paths); the help answer comes after it and does not replace it. Carry out the On Complete instructions as written, and wait for the answer to any question the close leaves open. Then, as the very last step, call the `vention-help` skill once, with the request "what should I do next? (called from the close of bmad-testarch-test-design); result: <result>", and let its answer be the last thing you show. <result> is one line in the user's language: what this run changed or produced, with its paths, its check and review result where it has one, and the commit hash, or what of it is not committed yet. Help starts its answer with that line, so the user sees what the run did even when the close above was not shown. Make no call in a headless, auto-confirm or other unattended run. Before the call, ask: will the caller do anything after you? A persona is never the caller: if a persona dispatched you, make the call, even when the persona keeps working. Otherwise, if a skill started you as a step of its own run and continues after you return, make no call; if the user started you, or a skill handed you control as its last step, make the call.""",
+]
