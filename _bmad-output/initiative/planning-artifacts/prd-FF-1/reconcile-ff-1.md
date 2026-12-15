@@ -1,3 +1,5 @@
+> **Superseded snapshot (2026-12-15).** This reconciliation describes an earlier draft (internal release, D-1…D-17). Its open items were resolved afterwards: G13 difficulty → D-19; weapons T1/T3 → D-20; Boss Level rules G8/G11 → D-21; festive feel Q1 → D-22; public-release items → D-14 (revised) and D-23. The final PRD is `prd.md` (status: final), which covers FR-1…FR-26.
+
 # Reconciliation: FF-1 (Initiative description) vs PRD
 
 - **Input:** YouTrack Initiative FF-1 "Vention Holiday Invaders" (description)

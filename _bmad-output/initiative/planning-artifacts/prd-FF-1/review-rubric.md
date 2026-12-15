@@ -1,3 +1,5 @@
+> **Superseded snapshot (2026-12-15).** This rubric review describes an earlier draft (internal release). Its findings were resolved in `prd.md` (status: final); see D-14 (revised), D-17, D-18 and D-23 and the `.memlog.md` entries after it. A later independent PR review found no blocking issues.
+
 # PRD Quality Review — Vention Holiday Invaders (FF-1)
 
 ## Overall verdict

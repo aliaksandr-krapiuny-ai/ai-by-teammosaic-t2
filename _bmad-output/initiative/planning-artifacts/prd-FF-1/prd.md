@@ -15,7 +15,7 @@ This PRD defines the product requirements for the Initiative **FF-1 "Vention Hol
 
 The source requirements are the FF-1 description, plus the scope decisions confirmed with the product owner on 2026-12-14 and 2026-12-15 (§11.1). No UX, design or architecture artifacts exist yet. The game repository (`sources/forge-first-project`) is empty, so this is a greenfield product.
 
-**Release framing:** the first release (**Release 1**) is **public on the internet** and ships **Levels 1–30** of every Holiday Mode. Further Levels follow in later **Release Phases** up to Level 100. Requirements marked *Release 1* apply to the first release. All other requirements describe the full product.
+**Release framing:** the first release (**Release 1**) is **public on the internet** and ships **Levels 1–30** of every Holiday Mode. Further Levels follow in later **Release Phases** up to Level 100. All FRs apply from Release 1. Content counts (Levels, Bosses) are limited to the Available Levels of each Release Phase.
 
 **Status:** decomposition is not blocked. Launch blockers: OQ-15 and OQ-16 (§11.2).
 
@@ -63,7 +63,7 @@ Players compete on a public **Leaderboard**, ranked per Holiday Mode and overall
   - **Resolution:** she loses her last Life on Level 23. Her Best Score updates to the higher Run Score, and the next Continue starts from Level 21 with the newly Banked Score.
 
 - **UJ-4. Marina checks where she stands.**
-  Marina has played Valentine's and Defender modes. She opens the **Leaderboard**, which defaults to Overall. Her Overall Score is the sum of her two per-mode Best Scores, which ranks her 143rd. She isn't in the top 100, so her row is pinned at the bottom of the list. She switches the filter to "Saint Valentine's Day" and sees herself at rank 37, highlighted within the list.
+  Marina has played the Saint Valentine's Day and Defender of the Fatherland Day modes. She opens the **Leaderboard**, which defaults to Overall. Her Overall Score is the sum of her two per-mode Best Scores, which ranks her 143rd. She isn't in the top 100, so her row is pinned at the bottom of the list. She switches the filter to "Saint Valentine's Day" and sees herself at rank 37, highlighted within the list.
 
 ## 3. Glossary
 
@@ -83,8 +83,8 @@ Players compete on a public **Leaderboard**, ranked per Holiday Mode and overall
 - **Available Levels** — The Levels shipped so far (Release 1: 1–30). The **Last Available Level** is the highest of them.
 - **Boss Level** — Every 10th Level (10, 20 … 100). It features a single **Boss** with a health bar and distinct attack patterns instead of a standard Formation. There are 10 Bosses per Holiday Mode, 3 of them in Release 1.
 - **Run** — One continuous play session in a Holiday Mode, identified by a server-issued Run ID (FR-24). It starts at Level 1 or at the Checkpoint with 3 Lives. It ends at Game Over, at Quit, on clearing the Last Available Level, or as **abandoned** when its Run ID expires without a final submission.
-- **Checkpoint** — The Level a Continued Run starts from in a Holiday Mode: the Level after the highest Boss the Player has defeated in that mode (Level 1 before any Boss). Saved per Player per Holiday Mode.
-- **Banked Score** — The Run Score saved together with the Checkpoint at the moment its Boss was defeated. A Continued Run starts with it as its Run Score. Saved per Player per Holiday Mode.
+- **Checkpoint** — The Level a Continued Run starts from in a Holiday Mode: the Level after the highest Boss the Player has defeated in that mode (Level 1 before any Boss). It never exceeds 100: after the Level 100 Boss, the mode is **completed** (FR-6). Saved per Player per Holiday Mode.
+- **Banked Score** — The Run Score saved together with the Checkpoint when its Boss was defeated, or raised when that Boss is defeated again with a higher Run Score (FR-15). A Continued Run starts with it as its Run Score. Never higher than the Best Score. Saved per Player per Holiday Mode.
 - **Life** — One of the Hero's remaining attempts. A Run starts with 3. Losing the last Life is Game Over.
 - **Cover Shield** — A destructible barrier between the Hero and the Formation or Boss.
 - **Power-up** — A temporary or instant bonus dropped by destroyed Enemies (rapid fire, spread shot, temporary shield, extra Life), skinned per Holiday Mode.
@@ -125,7 +125,7 @@ A registered Player can log in with email and password, and log out.
 A visitor can register or log in with a Google account. Google is treated as a trusted identity provider (D-7, D-18). Realizes UJ-1.
 
 **Acceptance criteria:**
-- On first Google login, an Account is created from the Google-verified email and is Verified. Before reaching Mode Select, the Player confirms the minimum age, accepts the Terms of Use and Privacy Notice, and chooses a Display Name.
+- On first Google login, an Account is created from the Google-verified email and is Verified. Before reaching Mode Select, the Player confirms the minimum age, accepts the Terms of Use and Privacy Notice, and chooses a Display Name under the same rules as FR-1 (unique, 3–20 characters, profanity filter).
 - A later Google login with the same Google identity opens the same Account.
 - If the Google-verified email matches an existing **Verified** email Account, the Google identity is linked to it automatically. Its password keeps working, and progress and scores are kept.
 - If the Google-verified email matches an existing **unverified** email Account, the Google identity is linked and takes over that Account. The existing password is removed, every other session of the Account is ended, and the Account becomes Verified. Progress and scores are kept. The owner can set a password again through password reset (FR-4). This closes the path where someone pre-registers another person's email.
@@ -169,6 +169,7 @@ A Player can choose any of the three Holiday Modes at any time. Realizes UJ-1, U
 - Each tile shows the Player's Checkpoint Level, Banked Score and Best Score in that mode.
 - Choosing a mode always offers **Start from Level 1**, and **Continue from Level N (Banked Score)** when the Checkpoint is above Level 1 and is an Available Level.
 - If the Checkpoint lies beyond the Last Available Level (for example 31 in Release 1), Continue is shown disabled with a "New levels coming soon" note. Start from Level 1 stays available.
+- If the Player has defeated the Level 100 Boss, the tile shows the mode as **completed** ("Mode complete"), Continue is hidden, and Start from Level 1 stays available (D-10).
 
 #### FR-7: Per-mode Skin and look-and-feel
 Each Holiday Mode is fully presented in its own Skin, with a festive, classic-arcade feel.
@@ -179,6 +180,7 @@ Each Holiday Mode is fully presented in its own Skin, with a festive, classic-ar
 - Each mode has a visually distinct Boss for every Boss Level among its Available Levels (3 per mode in Release 1, 10 at Level 100).
 - The product owner signs off each mode's Skin against the look-and-feel direction (festive, light-hearted, recognizably classic fixed-shooter) before the mode ships (D-22). The direction itself — references, palette, audio mood — is defined in the UX stage (`bmad-ux` DESIGN.md).
 - All art and audio are original to this project, and each asset passes the asset provenance and licensing review (NFR-LEG-1, D-13).
+- Release 1 content per mode, at minimum: 4 Enemy types, 1 Bonus Target, 4 Power-up sprites, 3 Bosses, 3 backgrounds (one per block of 10 Levels), 2 music tracks (gameplay and Boss), and a full SFX set. [ASSUMPTION: the final inventory is set in the UX stage (`bmad-ux` DESIGN.md) and sizes the Skin Epics.]
 
 ### 4.3 Core Gameplay
 
@@ -224,7 +226,8 @@ A Player can pause and leave a Run. A Run left without Quit is closed safely.
 - Pause freezes all gameplay and timers, and offers Resume and Quit.
 - The game pauses automatically when the browser tab loses focus. [ASSUMPTION.]
 - Quit ends the Run and submits its Run Score (FR-17). The Checkpoint and Banked Score keep their values.
-- If the tab is closed or the connection is lost mid-Run, the client retries the final submission when it can, while the Run ID is valid (NFR-REL-1). If the Run ID expires first, the Run is closed as abandoned. Checkpoint and Banked Score changes already saved at Boss defeats stand, but the unsubmitted Run Score is not counted.
+- A Run that reached an end state (Game Over, Quit, or clearing the Last Available Level) but whose final submission failed is retried by the client while the game stays open and the Run ID is valid (NFR-REL-1). The pending submission is not stored across a page reload. [ASSUMPTION: no local storage, which keeps FR-23's strictly-necessary rule.]
+- A Run interrupted mid-play (tab closed, connection lost, or a failed submission whose Run ID expires) is closed as abandoned. Checkpoint and Banked Score changes already saved at Boss defeats stand, but the Run's later points are not counted.
 
 ### 4.4 Levels, Difficulty & Bosses
 
@@ -247,7 +250,7 @@ Difficulty increases within a Level, and from Level to Level one parameter at a 
 
 **Acceptance criteria:**
 - Within a Level, Formation movement speed and fire rate increase as Enemies are destroyed.
-- From one standard Level to the next, exactly one of two parameters rises, alternating: Enemy movement speed first, then Enemy fire rate on the following Level, then speed again, and so on (Level 2: speed up; Level 3: fire rate up; Level 4: speed up; …). The other parameter is carried over unchanged.
+- From one standard Level to the next, exactly one of two parameters rises, alternating: Formation movement speed first, then Enemy fire rate on the following Level, then speed again, and so on (Level 2: speed up; Level 3: fire rate up; Level 4: speed up; …). The other parameter is carried over unchanged.
 - Boss Levels don't take part in the alternation. The standard Level after a Boss Level continues the alternation where it stopped.
 - Bosses get stronger every 10 Levels: each successive Boss has more health and/or more complex attack patterns than the previous Boss in the same mode.
 - Step sizes and Boss parameters live in data (tunable per Level and per mode) rather than being hard-coded (NFR-MNT-1).
@@ -256,11 +259,12 @@ Difficulty increases within a Level, and from Level to Level one parameter at a 
 Every 10th Level (10, 20 … 100) is a Boss Level.
 
 **Acceptance criteria:**
-- A Boss Level features one Boss with a visible health bar and at least two distinct attack patterns, instead of a standard Formation. Cover Shields are present. There are no regular Enemies and no Bonus Targets (D-21). [ASSUMPTION: no regular Enemies alongside the Boss.]
+- A Boss Level features one Boss with a visible health bar and at least two distinct attack patterns [ASSUMPTION], instead of a standard Formation. Cover Shields are present. There are no regular Enemies and no Bonus Targets (D-21). [ASSUMPTION: no regular Enemies alongside the Boss.]
 - Destroying the Boss clears the Level and awards the Boss bonus (FR-17).
 - The Boss-defeat event is validated by the server (FR-24) before it changes anything.
-- When a Player defeats the Boss of Level 10·k, and Level 10·k+1 is higher than their current Checkpoint, the Checkpoint becomes Level 10·k+1. At the same time, the Banked Score becomes the validated Run Score at that moment (including the Boss bonus). Both are saved on the server immediately, so a crash or Quit afterwards doesn't lose them. If that Banked Score exceeds the Player's Best Score in the mode, the Best Score is raised to it at the same time.
+- When a Player defeats the Boss of Level 10·k, and Level 10·k+1 is higher than their current Checkpoint, the Checkpoint becomes Level 10·k+1 (for the Level 100 Boss, the mode becomes completed instead, and the Checkpoint stays 100). At the same time, the Banked Score becomes the validated Run Score at that moment (including the Boss bonus). Both are saved on the server immediately, so a crash or Quit afterwards doesn't lose them.
 - When the defeated Boss is the one that set the current Checkpoint (a replay), the Banked Score becomes the higher of the saved Banked Score and the current validated Run Score.
+- Whenever a Boss defeat changes the Banked Score (either rule above) and the new Banked Score exceeds the Player's Best Score in the mode, the Best Score is raised to it at the same time.
 - Defeating a lower Boss changes neither the Checkpoint nor the Banked Score. The Checkpoint never moves backwards.
 
 #### FR-16: Checkpoint resume with Banked Score
@@ -325,7 +329,7 @@ A Player can view the Leaderboard filtered by Holiday Mode or Overall.
 The Leaderboard shows the top 100, and the logged-in Player always sees their own standing (D-11).
 
 **Acceptance criteria:**
-- Exactly the top 100 rows of the selected view are shown. There is no paging or search.
+- At most the top 100 rows of the selected view are shown. There is no paging or search.
 - If the Player is in the top 100, their row is highlighted in place.
 - If the Player is outside the top 100, their row (rank, Display Name, score) is pinned at the bottom of the list, visually separated from it.
 - A Player with no score above 0 in the selected view sees "Play this mode to get ranked" in place of the pinned row. An unverified Player sees "Verify your email to get ranked".
@@ -334,7 +338,7 @@ The Leaderboard shows the top 100, and the logged-in Player always sees their ow
 The Leaderboard reflects new Best Scores promptly.
 
 **Acceptance criteria:**
-- A new Best Score appears in both the per-mode and Overall views within 10 seconds of the Run ending. [ASSUMPTION.]
+- A new Best Score appears in both the per-mode and Overall views within 10 seconds of the Best Score changing (at a Boss defeat or at the end of a Run). [ASSUMPTION.]
 
 ### 4.7 Privacy & Legal
 
@@ -346,10 +350,10 @@ The Leaderboard reflects new Best Scores promptly.
 Players are informed how their data is used, agree to the terms, meet the minimum age, and can exercise their data rights.
 
 **Acceptance criteria:**
-- The Login page and the registration screen link to a **Privacy Notice** and **Terms of Use**, both reviewed by legal before Release 1 (OQ-15). The Privacy Notice states what is collected (email, Display Name, Google account identifier, password hash, Checkpoints, scores, Run records, first-party usage events), why, how long it is kept (NFR-PRIV-2), the legal basis, and how to contact the Admin.
+- The Login page and the registration screen link to a **Privacy Notice** and **Terms of Use**, both reviewed by legal before Release 1 (OQ-15). The Privacy Notice states what is collected (email, Display Name, Google account identifier, password hash, age and Terms acceptance records, Checkpoints, scores, Run records, rejected-submission logs, moderation flags, Admin audit entries naming the Player, IP addresses used for rate limits, first-party usage events), why, how long it is kept (NFR-PRIV-2), the legal basis, and how to contact the Admin.
 - For every new Account, email or Google, the Player must confirm they are **16 or older** and accept the Terms of Use and Privacy Notice before reaching Mode Select. The acceptance and its version are recorded with a timestamp. [ASSUMPTION: self-declared age, 16+ as the EU-wide safe default.]
-- A logged-in Player can delete their Account from an Account menu, after a confirmation step. The Account leaves the Leaderboard immediately, and its personal data is erased within 30 days.
-- A Player can request a copy of their data via the contact in the Privacy Notice. The Admin delivers it in a machine-readable format within 30 days. There is no self-service export in Release 1.
+- A logged-in Player can delete their Account from an Account menu, after a confirmation step. The Account leaves the Leaderboard immediately, and its personal data is erased within 30 days [ASSUMPTION]. Run records and rejected-submission logs of the Account are deleted, and Admin audit entries keep only a pseudonymous ID for it.
+- A Player can request a copy of their data via the contact in the Privacy Notice. The Admin delivers it in a machine-readable format within 30 days [ASSUMPTION]. There is no self-service export in Release 1.
 - Only strictly necessary cookies or storage (the session) are used, with no third-party analytics or advertising trackers, so no cookie-consent banner is required. [ASSUMPTION — confirm with legal, OQ-15.]
 
 ### 4.8 Fair Play, Moderation & Abuse Controls
@@ -374,9 +378,9 @@ The server accepts Checkpoints, Banked Scores and scores only from validated Run
 An Admin can correct the Leaderboard and moderate Display Names.
 
 **Acceptance criteria:**
-- An Admin can remove a specific Best Score. The Best Score then falls back to the highest remaining validated Run Score kept in Run records (NFR-PRIV-2) for that mode, or 0.
+- An Admin can remove a specific Best Score. The Best Score then falls back to the highest remaining validated Run Score kept in Run records (NFR-PRIV-2) for that mode, or 0. If the Banked Score in that mode is now higher than the Best Score, it is lowered to the Best Score.
 - An Admin can reset a Player's Checkpoint and Banked Score in a mode, and hide or unhide a Player from all Leaderboard views.
-- An Admin can force-rename an offensive Display Name. The Player must choose a new one at their next login.
+- An Admin can force-rename an offensive Display Name. The Player must choose a new one before their next screen or Run.
 - Every Admin action is recorded with the Admin, time, target and reason.
 - An Admin can see the log of rejected submissions (FR-24) per Player.
 - An internal admin tool with minimal UI is acceptable in Release 1. [ASSUMPTION.]
@@ -387,14 +391,14 @@ Public entry points are protected against bots and mass sign-ups.
 **Acceptance criteria:**
 - Registration and password reset require passing a bot check (a CAPTCHA or an equivalent challenge). [ASSUMPTION: the provider is chosen in architecture.]
 - Registrations, verification-email resends and reset requests are rate-limited per IP and per email (NFR-SEC-3).
-- Display Names pass a profanity filter at registration (FR-1) and on rename (FR-25).
+- Display Names pass a profanity filter at email registration (FR-1), at Google onboarding (FR-3) and on rename (FR-25).
 
 ## 5. Cross-Cutting Non-Functional Requirements
 
 ### 5.1 Performance
 
 - **NFR-PERF-1:** Gameplay renders at a steady 60 FPS on a mid-range laptop (integrated graphics, 8 GB RAM) in a supported browser, including Boss Levels with heavy effects. [ASSUMPTION: reference device.]
-- **NFR-PERF-2:** Input latency (key press to Hero movement or shot) is no more than one frame (~16 ms) under normal load. [ASSUMPTION.]
+- **NFR-PERF-2:** A key press is applied on the next rendered frame (Hero movement or shot), measured with an in-game input-to-frame timestamp log on the reference device. [ASSUMPTION.]
 - **NFR-PERF-3:** First load to an interactive Login page takes no more than 3 s on a 20 Mbps connection. Each Holiday Mode's Skin assets load on demand when the mode is first chosen, with a loading indicator, in no more than 5 s. [ASSUMPTION: targets.]
 - **NFR-PERF-4:** Leaderboard, Run-start, Boss-defeat, score-submit and Checkpoint-save API calls respond in no more than 500 ms (p95). [ASSUMPTION.]
 
@@ -404,22 +408,22 @@ Public entry points are protected against bots and mass sign-ups.
 - **NFR-SEC-2:** Password policy: at least 8 characters, and checked against a common-password list. [ASSUMPTION.]
 - **NFR-SEC-3:** Login, registration, verification-email, password-reset and Run endpoints are rate-limited (FR-2, FR-24, FR-26).
 - **NFR-SEC-4:** Score, Banked Score and Checkpoint integrity is enforced server-side as in FR-24. The client is never trusted as the sole source of a score.
-- **NFR-SEC-5:** Admin functions (FR-25) require a separate Admin role, are not reachable from Player Accounts, and are audited.
+- **NFR-SEC-5:** Admin functions (FR-25) require a separate Admin role, are not reachable from Player Accounts, and are audited. How Admin accounts are provisioned and sign in is decided in architecture.
 
 ### 5.3 Privacy
 
-- **NFR-PRIV-1:** GDPR-compliant handling, since Release 1 is public and open to EU residents. Data minimization: only the data listed in FR-23 is stored. Email is never shown to other Players. Only the Display Name appears on the Leaderboard, which is visible only to logged-in Players.
-- **NFR-PRIV-2:** Retention: Run records used for validation and moderation are kept 90 days. Account data is kept until the Account is deleted or has been inactive for 24 months, whichever comes first. [ASSUMPTION.]
+- **NFR-PRIV-1:** GDPR-compliant handling, since Release 1 is public and open to EU residents. Data minimization: only the data listed in FR-23 AC1 is stored. Email is never shown to other Players. Only the Display Name appears on the Leaderboard, which is visible only to logged-in Players.
+- **NFR-PRIV-2:** Retention: Run records and rejected-submission logs are kept 90 days. IP addresses used for rate limits are kept only for the rate-limit window (at most 24 hours). Age and Terms acceptance records and moderation flags live as long as the Account. Admin audit entries are kept 24 months, with the Player pseudonymised after Account deletion. Account data is kept until the Account is deleted or has been inactive for 24 months, whichever comes first. [ASSUMPTION.]
 - **NFR-PRIV-3:** Product analytics (§10) use first-party events only, sent from the game to the product's own servers, with no third-party analytics SDKs or trackers. [ASSUMPTION — legal to confirm the legal basis, OQ-15.]
 
 ### 5.4 Compatibility & Platform
 
-- **NFR-COMP-1:** Supported on the latest two major versions of Chrome, Edge and Firefox on Windows and macOS, and Safari on macOS.
+- **NFR-COMP-1:** Supported on the latest two major versions of Chrome, Edge and Firefox on Windows and macOS, and Safari on macOS. [ASSUMPTION.]
 - **NFR-COMP-2:** Minimum viewport 1280×720. The playfield scales to keep its aspect ratio. Mobile and tablet are not supported, and a notice says so.
 
 ### 5.5 Reliability
 
-- **NFR-REL-1:** Checkpoint, Banked Score and Best Score writes are durable. A browser crash or network loss after a Boss defeat or at Run end must not lose a saved Checkpoint. A pending submission is retried while its Run ID is valid. [ASSUMPTION.]
+- **NFR-REL-1:** Checkpoint, Banked Score and Best Score writes are durable. A browser crash or network loss after a Boss defeat or at Run end must not lose a saved Checkpoint. A failed final submission is retried as FR-12 says. [ASSUMPTION.]
 - **NFR-REL-2:** Target availability is 99.5% monthly for the login, Leaderboard and save APIs. [ASSUMPTION.]
 
 ### 5.6 Accessibility & Comfort
@@ -552,7 +556,7 @@ Desktop web browser only (FF-1), keyboard input, publicly reachable on the inter
 - **OQ-15 (Admin and legal):** Who acts as Admin for moderation and data requests? Who is the legal/DPO contact for the Privacy Notice, Terms and the analytics and cookie basis? *Blocks the Release 1 launch, not decomposition.*
 - **OQ-16 (asset review):** Who performs the AI-asset licensing and cultural-sensitivity reviews (NFR-LEG-1, NFR-LEG-3), and which AI tools are approved for commercial-use assets? *Blocks the Release 1 launch, not decomposition.*
 
-*OQ-1 … OQ-12 and OQ-14 are resolved. See the "Resolves" column in §11.1.*
+*Resolved, with the decision in the "Resolves" column of §11.1:* OQ-1 seasonality of modes · OQ-2 score on a resumed Run · OQ-3 email verification · OQ-4 Google linking to email Accounts · OQ-5 privacy regime and data rights · OQ-6 content after Level 100 · OQ-7 Leaderboard size · OQ-8 anti-cheat depth · OQ-9 monetization · OQ-10 UI languages · OQ-11 who produces art and audio · OQ-12 audience and hosting · OQ-14 how to restrict an internal release.
 
 ### 11.3 Assumptions Index
 
@@ -560,24 +564,26 @@ Desktop web browser only (FF-1), keyboard input, publicly reachable on the inter
 - §4.1 FR-2: 5 failed attempts then a 15-minute throttle; 30-day session.
 - §4.1 FR-4: 60-minute single-use reset link.
 - §4.2 table: Valentine's spread-shot weapon is a "heart volley".
+- §4.2 FR-7: minimum Release 1 content inventory per mode.
 - §4.3 FR-8: key map Arrows/A-D, Space, P/Esc; no mouse or gamepad; one or two Hero Projectiles in flight.
 - §4.3 FR-10: 4 Cover Shields, reset every Level.
-- §4.3 FR-12: auto-pause on tab blur.
-- §4.4 FR-15: Boss Levels have no regular Enemies.
+- §4.3 FR-12: auto-pause on tab blur; no local storage for pending submissions.
+- §4.4 FR-15: Boss Levels have no regular Enemies; at least two Boss attack patterns.
 - §4.5 FR-17: same point table across modes.
 - §4.5 FR-18: about 2 s respawn invulnerability; extra Life every 10,000 points; max 5 Lives.
 - §4.5 FR-19: low drop rate, defined in data.
 - §4.6 FR-20: Overall row shows the per-mode breakdown; ties broken by earliest achievement.
 - §4.6 FR-22: Leaderboard freshness within 10 s.
-- §4.7 FR-23: self-declared age 16+; no cookie banner needed (legal to confirm).
+- §4.7 FR-23: self-declared age 16+; 30-day erasure and export windows; no cookie banner needed (legal to confirm).
 - §4.8 FR-24: 24 h Run ID expiry; Run-start rate limit.
 - §4.8 FR-25: minimal internal admin tool.
 - §4.8 FR-26: bot-check provider chosen in architecture.
 - §5 NFR-PERF-1…4: reference device and performance targets.
 - §5 NFR-SEC-2: password policy.
-- §5 NFR-PRIV-2: 90-day / 24-month retention.
+- §5 NFR-PRIV-2: retention periods for Run records, logs, IP addresses, audit entries and Account data.
 - §5 NFR-PRIV-3: first-party analytics legal basis.
-- §5 NFR-REL-1: retry while Run ID valid.
+- §5 NFR-REL-1: retry of failed final submissions.
+- §5 NFR-COMP-1: browser matrix.
 - §5 NFR-REL-2: 99.5% availability.
 - §5 NFR-A11Y-1: no color-blind palette.
 - §5 NFR-MNT-2: new modes added by data and Skin only.
