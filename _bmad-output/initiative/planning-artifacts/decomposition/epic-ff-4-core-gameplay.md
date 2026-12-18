@@ -1,17 +1,17 @@
 ---
-id: "core-gameplay"
+id: "ff-4-core-gameplay"
 title: "Fixed-shooter gameplay"
 kind: epic
 type: "Epic"
-status: approved
+status: published
 parent_kind: "initiative"
-parent_tracker_id: ""
-parent_tracker_url: ""
-tracker_id: ""
-tracker_url: ""
+parent_tracker_id: "FF-1"
+parent_tracker_url: "https://forge-first-project.youtrack.cloud/issue/FF-1"
+tracker_id: "FF-4"
+tracker_url: "https://forge-first-project.youtrack.cloud/issue/FF-4"
 created_at: "2026-12-18T10:05:07Z"
-last_updated: "2026-12-18T10:05:07Z"
-last_synced: ""
+last_updated: "2026-12-18T10:29:09Z"
+last_synced: "2026-12-18T10:29:09Z"
 source_documents:
   - path: "_bmad-output/initiative/planning-artifacts/prd-FF-1/prd.md"
     kind: "initiative-prd"
@@ -59,7 +59,7 @@ This Epic PRD delivers the classic fixed-shooter game loop of Vention Holiday In
 - Game Over on losing the last Life (cause "Out of Lives") or when an Enemy reaches the Hero's line; at Run end (Game Over, Quit, or clearing the Last Available Level) the Run Score is submitted.
 - End screens (Game Over, "More levels coming soon", "Mode complete") show the title, cause, Run Score, Best Score (with "New Best!" flag) and Level reached, and the save state: "Saving score…", "Saved", retrying, rejected ("Score could not be verified…"), or "Lost" when the Run ID expired.
 - End-screen actions: Retry (initial focus; Continue when Continue is available, Start from Level 1 otherwise; busy while requesting a Run ID), Mode Select, Leaderboard (this mode preselected), and Log out in Release 1. Actions stay usable while saving.
-- Each end screen shows "Rank in <mode>", the Player's per-mode rank after the save; an unverified Player sees "Verify your email to get ranked", and the field is hidden when the rank has not loaded. The rank value comes from `leaderboard`.
+- Each end screen shows "Rank in <mode>", the Player's per-mode rank after the save; an unverified Player sees "Verify your email to get ranked", and the field is hidden when the rank has not loaded. The rank value comes from `ff-7-leaderboard`.
 
 
 5. Power-ups (FR-19) — [EXPERIENCE.md § Game screen HUD](../design/EXPERIENCE.md#game-screen-hud), [§ Component Patterns (Playfield, Floating label)](../design/EXPERIENCE.md#component-patterns), [PRD FR-19](../prd-FF-1/prd.md#fr-19-power-ups)
@@ -83,15 +83,15 @@ This Epic PRD delivers the classic fixed-shooter game loop of Vention Holiday In
 
 ## Dependencies
 
-- Depends on `player-accounts`: the authenticated session (FR-5) — only authenticated Players can reach gameplay, and the end screens' Release 1 Log out uses its logout.
-- Produces for `campaign-progress`: Run events (Level clear, Boss defeat, Run end) and the Run Score.
-- Produces for `holiday-skins`: the playfield into which each Holiday Mode's Skin is drawn.
+- Depends on [FF-3](https://forge-first-project.youtrack.cloud/issue/FF-3): the authenticated session (FR-5) — only authenticated Players can reach gameplay, and the end screens' Release 1 Log out uses its logout.
+- Produces for [FF-5](https://forge-first-project.youtrack.cloud/issue/FF-5): Run events (Level clear, Boss defeat, Run end) and the Run Score.
+- Produces for [FF-6](https://forge-first-project.youtrack.cloud/issue/FF-6): the playfield into which each Holiday Mode's Skin is drawn.
 
 ## Out Of Scope
 
-- Per-mode art, audio and Boss designs — owned by `holiday-skins`.
-- Level content, difficulty data, Boss Levels, Checkpoints, Banked Score, Mode Select and server-side Run validation — owned by `campaign-progress`.
-- The Leaderboard — owned by `leaderboard`; the end screens only link to it.
+- Per-mode art, audio and Boss designs — owned by `ff-6-holiday-skins`.
+- Level content, difficulty data, Boss Levels, Checkpoints, Banked Score, Mode Select and server-side Run validation — owned by `ff-5-campaign-progress`.
+- The Leaderboard — owned by `ff-7-leaderboard`; the end screens only link to it.
 - Mouse, gamepad and touch input — Release 1 gameplay is keyboard-only (FR-8, §7).
 
 ## User Journeys
@@ -101,7 +101,7 @@ At the demo machine, Olga arrives at the **Mode Select** screen. She picks Chris
 - **Climax:** the first Formation clears and "Level 2" appears with her score.
 - **Resolution:** she loses all three Lives on Level 4. The Game Over screen shows her Run Score and her new Best Score.
 
-*Applicability note:* Applies to the first Run from its start through the Game Over end screen (gameplay, Lives, Run Score and the end screen). Sign-up, Google login and onboarding belong to `player-accounts`; Mode Select belongs to `campaign-progress`; the Leaderboard listing belongs to `leaderboard`.
+*Applicability note:* Applies to the first Run from its start through the Game Over end screen (gameplay, Lives, Run Score and the end screen). Sign-up, Google login and onboarding belong to `ff-3-player-accounts`; Mode Select belongs to `ff-5-campaign-progress`; the Leaderboard listing belongs to `ff-7-leaderboard`.
 
 ## Rule Blocks
 
@@ -191,10 +191,10 @@ Canonical NFR definitions live in the parent PRD § Non-Functional Requirements.
 |---|---|
 | NFR-PERF-1 | The Game screen renders gameplay at a steady 60 FPS on the reference mid-range laptop; the target includes Boss Levels with heavy effects drawn into this playfield. |
 | NFR-PERF-2 | Every Hero movement and shot key press is applied on the next rendered frame, measured with the in-game input-to-frame timestamp log. |
-| NFR-REL-1 | The client retries a failed final Run submission while the game stays open and the Run ID is valid (FR-12); the saves that the retried submission produces belong to `campaign-progress`. |
+| NFR-REL-1 | The client retries a failed final Run submission while the game stays open and the Run ID is valid (FR-12); the saves that the retried submission produces belong to `ff-5-campaign-progress`. |
 | NFR-PRIV-3 | Any gameplay events this Epic emits go only to the product's own servers as first-party events, with no third-party analytics SDKs or trackers on the Game screen. |
 | NFR-COMP-1 | The Game screen, end screens and notice work on the supported browser matrix; the unsupported-browser banner on the Login page and Mode Select is not part of this Epic. |
 | NFR-COMP-2 | This Epic owns the 1280×720 minimum viewport, the aspect-ratio-kept playfield scaling, and the mobile/tablet notice. |
 | NFR-A11Y-1 | Applies to the Pause overlay and end screens (keyboard-operable, WCAG 2.1 AA contrast) and to gameplay's mute control and separate music and SFX volume controls; Login page and other menus belong to their own Epics. |
-| NFR-A11Y-2 | Gameplay moments owned here (life loss with no screen flash, Power-up and Bonus Target feedback) never flash full-screen faster than 3 times per second; the Skins' fireworks and laser effects fall under the same rule in `holiday-skins`. |
+| NFR-A11Y-2 | Gameplay moments owned here (life loss with no screen flash, Power-up and Bonus Target feedback) never flash full-screen faster than 3 times per second; the Skins' fireworks and laser effects fall under the same rule in `ff-6-holiday-skins`. |
 | NFR-EVO-3 | All HUD, Pause overlay, "How to play", end-screen and notice text is English in Release 1 and externalized for later localization. |

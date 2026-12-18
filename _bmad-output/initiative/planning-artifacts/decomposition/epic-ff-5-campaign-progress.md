@@ -1,17 +1,17 @@
 ---
-id: "campaign-progress"
+id: "ff-5-campaign-progress"
 title: "Levels, Bosses, Checkpoints and fair scoring"
 kind: epic
 type: "Epic"
-status: approved
+status: published
 parent_kind: "initiative"
-parent_tracker_id: ""
-parent_tracker_url: ""
-tracker_id: ""
-tracker_url: ""
+parent_tracker_id: "FF-1"
+parent_tracker_url: "https://forge-first-project.youtrack.cloud/issue/FF-1"
+tracker_id: "FF-5"
+tracker_url: "https://forge-first-project.youtrack.cloud/issue/FF-5"
 created_at: "2026-12-18T10:05:07Z"
-last_updated: "2026-12-18T10:05:07Z"
-last_synced: ""
+last_updated: "2026-12-18T10:29:09Z"
+last_synced: "2026-12-18T10:29:09Z"
 source_documents:
   - path: "_bmad-output/initiative/planning-artifacts/prd-FF-1/prd.md"
     kind: "initiative-prd"
@@ -86,16 +86,16 @@ This Epic PRD turns the fixed-shooter gameplay into a 100-Level campaign per Hol
 
 ## Dependencies
 
-- Depends on `core-gameplay`: Run events and the Run Score (Level clears, Boss destruction, Game Over, Quit, abandoned Runs and the final submission) that this Epic validates and turns into Checkpoints, Banked Scores and Best Scores.
-- Produces for `leaderboard`: validated Best Scores per Holiday Mode.
-- Produces for `admin-moderation`: Run records, the rejected-submission log, and the Checkpoints and Banked Scores that Admins correct.
+- Depends on [FF-4](https://forge-first-project.youtrack.cloud/issue/FF-4): Run events and the Run Score (Level clears, Boss destruction, Game Over, Quit, abandoned Runs and the final submission) that this Epic validates and turns into Checkpoints, Banked Scores and Best Scores.
+- Produces for [FF-7](https://forge-first-project.youtrack.cloud/issue/FF-7): validated Best Scores per Holiday Mode.
+- Produces for [FF-8](https://forge-first-project.youtrack.cloud/issue/FF-8): Run records, the rejected-submission log, and the Checkpoints and Banked Scores that Admins correct.
 
 ## Out Of Scope
 
-- Boss and Enemy art, backgrounds and music — owned by `holiday-skins`.
-- The scoring point table, Lives, Power-ups and end screens — owned by `core-gameplay`.
-- Leaderboard views — owned by `leaderboard`.
-- Admin corrections of Best Scores, Checkpoints and Banked Scores — owned by `admin-moderation`.
+- Boss and Enemy art, backgrounds and music — owned by `ff-6-holiday-skins`.
+- The scoring point table, Lives, Power-ups and end screens — owned by `ff-4-core-gameplay`.
+- Leaderboard views — owned by `ff-7-leaderboard`.
+- Admin corrections of Best Scores, Checkpoints and Banked Scores — owned by `ff-8-admin-moderation`.
 - Levels 31–100 (63 standard Levels and 7 Bosses per mode) — later Release Phases, sized by OQ-13.
 - Server-authoritative anti-cheat (replay or simulation verification) — deferred to later hardening (PRD §9.3).
 
@@ -202,11 +202,11 @@ Canonical NFR definitions live in the parent PRD § Non-Functional Requirements.
 
 | NFR | Epic-specific applicability |
 |---|---|
-| NFR-PERF-4 | The Run-start, Boss-defeat, score-submit and Checkpoint-save API calls of this Epic respond in no more than 500 ms (p95); the Leaderboard calls belong to `leaderboard`. |
-| NFR-SEC-3 | The Run endpoints (Run start, Boss-defeat and final submissions) are rate-limited per Account here; login, registration, verification-email and password-reset limits belong to `player-accounts`. |
+| NFR-PERF-4 | The Run-start, Boss-defeat, score-submit and Checkpoint-save API calls of this Epic respond in no more than 500 ms (p95); the Leaderboard calls belong to `ff-7-leaderboard`. |
+| NFR-SEC-3 | The Run endpoints (Run start, Boss-defeat and final submissions) are rate-limited per Account here; login, registration, verification-email and password-reset limits belong to `ff-3-player-accounts`. |
 | NFR-SEC-4 | Score, Banked Score and Checkpoint integrity is enforced server-side by this Epic's Run validation; the client is never the sole source of a score. |
-| NFR-PRIV-2 | The 90-day retention applies to the Run records and rejected-submission logs this Epic creates; other retention rules belong to `player-accounts` and `admin-moderation`. |
-| NFR-REL-1 | Checkpoint, Banked Score and Best Score writes at Boss defeats and validated submissions are durable; the client retry of failed final submissions belongs to `core-gameplay`. |
+| NFR-PRIV-2 | The 90-day retention applies to the Run records and rejected-submission logs this Epic creates; other retention rules belong to `ff-3-player-accounts` and `ff-8-admin-moderation`. |
+| NFR-REL-1 | Checkpoint, Banked Score and Best Score writes at Boss defeats and validated submissions are durable; the client retry of failed final submissions belongs to `ff-4-core-gameplay`. |
 | NFR-REL-2 | Public Release only: the 99.5% monthly availability target covers this Epic's save APIs (Run start, Boss-defeat and score submission). |
 | NFR-A11Y-1 | Mode Select tiles and the Mode-entry chooser are fully keyboard-operable and meet WCAG 2.1 AA contrast. |
 | NFR-MNT-1 | Level, difficulty and Boss parameters, the validation limits per Level, and the set of Available Levels are data-driven, so Release Phases and tuning need no engine change. |

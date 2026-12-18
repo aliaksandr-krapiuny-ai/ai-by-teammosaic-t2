@@ -1,17 +1,17 @@
 ---
-id: "admin-moderation"
+id: "ff-8-admin-moderation"
 title: "Admin tool and moderation"
 kind: epic
 type: "Epic"
-status: approved
+status: published
 parent_kind: "initiative"
-parent_tracker_id: ""
-parent_tracker_url: ""
-tracker_id: ""
-tracker_url: ""
+parent_tracker_id: "FF-1"
+parent_tracker_url: "https://forge-first-project.youtrack.cloud/issue/FF-1"
+tracker_id: "FF-8"
+tracker_url: "https://forge-first-project.youtrack.cloud/issue/FF-8"
 created_at: "2026-12-18T10:05:07Z"
-last_updated: "2026-12-18T10:05:07Z"
-last_synced: ""
+last_updated: "2026-12-18T10:29:09Z"
+last_synced: "2026-12-18T10:29:09Z"
 source_documents:
   - path: "_bmad-output/initiative/planning-artifacts/prd-FF-1/prd.md"
     kind: "initiative-prd"
@@ -75,16 +75,16 @@ This Epic PRD covers the internal Admin tool that lets an Admin correct the Lead
 
 ## Dependencies
 
-- Depends on `player-accounts`: Accounts, Display Names and the profanity filter applied on rename must exist before search, detail and forced rename work.
-- Depends on `leaderboard`: hide and Best Score removal take effect on its views (hidden Players and changed scores show there).
-- Consumes from `campaign-progress`: Run records (for Best Score fallback), the rejected-submission log, Checkpoints and Banked Scores.
+- Depends on [FF-3](https://forge-first-project.youtrack.cloud/issue/FF-3): Accounts, Display Names and the profanity filter applied on rename must exist before search, detail and forced rename work.
+- Depends on [FF-7](https://forge-first-project.youtrack.cloud/issue/FF-7): hide and Best Score removal take effect on its views (hidden Players and changed scores show there).
+- Consumes from [FF-5](https://forge-first-project.youtrack.cloud/issue/FF-5): Run records (for Best Score fallback), the rejected-submission log, Checkpoints and Banked Scores.
 
 ## Out Of Scope
 
 - Company SSO and MFA for Admins — revisited for the Public Release when the product is hosted (architecture ADR5).
 - Self-service data export — data copies are delivered manually by the Admin on request; no self-service export in Release 1 (PRD FR-23).
 - Player-initiated rename — only the Admin-forced rename and its modal are in this Epic.
-- Account deletion by the Player — owned by `player-accounts`.
+- Account deletion by the Player — owned by `ff-3-player-accounts`.
 
 ## User Journeys
 

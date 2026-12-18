@@ -1,17 +1,17 @@
 ---
-id: "leaderboard"
+id: "ff-7-leaderboard"
 title: "Leaderboard"
 kind: epic
 type: "Epic"
-status: approved
+status: published
 parent_kind: "initiative"
-parent_tracker_id: ""
-parent_tracker_url: ""
-tracker_id: ""
-tracker_url: ""
+parent_tracker_id: "FF-1"
+parent_tracker_url: "https://forge-first-project.youtrack.cloud/issue/FF-1"
+tracker_id: "FF-7"
+tracker_url: "https://forge-first-project.youtrack.cloud/issue/FF-7"
 created_at: "2026-12-18T10:05:07Z"
-last_updated: "2026-12-18T10:05:07Z"
-last_synced: ""
+last_updated: "2026-12-18T10:29:09Z"
+last_synced: "2026-12-18T10:29:09Z"
 source_documents:
   - path: "_bmad-output/initiative/planning-artifacts/prd-FF-1/prd.md"
     kind: "initiative-prd"
@@ -60,15 +60,15 @@ Players compete on a shared Leaderboard, ranked per Holiday Mode and overall, wh
 
 ## Dependencies
 
-- Depends on `campaign-progress`: validated Best Scores per Holiday Mode, which are the ranking values of the per-mode views and the inputs of the Overall Score.
-- Consumes from `player-accounts`: the Verified flag (only Verified Players are ranked) and the Display Name shown in each row.
-- Consumes from `admin-moderation`: the hidden-Player flag and removed scores. `admin-moderation` is delivered later, so hiding and score removal are applied on the Leaderboard once that Epic exists.
+- Depends on [FF-5](https://forge-first-project.youtrack.cloud/issue/FF-5): validated Best Scores per Holiday Mode, which are the ranking values of the per-mode views and the inputs of the Overall Score.
+- Consumes from [FF-3](https://forge-first-project.youtrack.cloud/issue/FF-3): the Verified flag (only Verified Players are ranked) and the Display Name shown in each row.
+- Consumes from [FF-8](https://forge-first-project.youtrack.cloud/issue/FF-8): the hidden-Player flag and removed scores. [FF-8](https://forge-first-project.youtrack.cloud/issue/FF-8) is delivered later, so hiding and score removal are applied on the Leaderboard once that Epic exists.
 
 ## Out Of Scope
 
 - Time-windowed Leaderboards (daily, weekly or seasonal), Leaderboard paging and search: excluded by the parent PRD §8; the Leaderboard is all-time only.
-- Score validation and the Best Score rules: owned by `campaign-progress`.
-- Moderation actions (hiding or unhiding a Player, removing scores, force-renaming Display Names): owned by `admin-moderation`; this Epic only respects their outcome.
+- Score validation and the Best Score rules: owned by `ff-5-campaign-progress`.
+- Moderation actions (hiding or unhiding a Player, removing scores, force-renaming Display Names): owned by `ff-8-admin-moderation`; this Epic only respects their outcome.
 
 ## Open Questions
 

@@ -1,17 +1,17 @@
 ---
-id: "player-accounts"
+id: "ff-3-player-accounts"
 title: "Player accounts, login and privacy"
 kind: epic
 type: "Epic"
-status: approved
+status: published
 parent_kind: "initiative"
-parent_tracker_id: ""
-parent_tracker_url: ""
-tracker_id: ""
-tracker_url: ""
+parent_tracker_id: "FF-1"
+parent_tracker_url: "https://forge-first-project.youtrack.cloud/issue/FF-1"
+tracker_id: "FF-3"
+tracker_url: "https://forge-first-project.youtrack.cloud/issue/FF-3"
 created_at: "2026-12-18T10:05:07Z"
-last_updated: "2026-12-18T10:05:07Z"
-last_synced: ""
+last_updated: "2026-12-18T10:29:09Z"
+last_synced: "2026-12-18T10:29:09Z"
 source_documents:
   - path: "_bmad-output/initiative/planning-artifacts/prd-FF-1/prd.md"
     kind: "initiative-prd"
@@ -97,15 +97,15 @@ This Epic PRD covers the gate to Vention Holiday Invaders: how a Player gets an 
 ## Dependencies
 
 - None.
-- Produces for `core-gameplay`, `campaign-progress`, `leaderboard`, `admin-moderation`: authenticated Player sessions and Accounts (Verified flag, Display Name).
+- Produces for [FF-4](https://forge-first-project.youtrack.cloud/issue/FF-4), [FF-5](https://forge-first-project.youtrack.cloud/issue/FF-5), [FF-7](https://forge-first-project.youtrack.cloud/issue/FF-7), [FF-8](https://forge-first-project.youtrack.cloud/issue/FF-8): authenticated Player sessions and Accounts (Verified flag, Display Name).
 
 ## Out Of Scope
 
 - Bot check on registration and password reset: moves to the Public Release (D-28, FR-26).
 - Per-IP rate limits: moves to the Public Release, because every Release 1 Player uses the same machine (FR-26).
 - 30-day persistent session across browser restarts: applies from the Public Release (D-29, FR-2).
-- Admin tool, moderation actions and forced Display Name rename: owned by `admin-moderation` (FR-25).
-- Log out button on end screens: delivered by `core-gameplay` as part of its end screens (FR-2 shared-machine protections, D-29).
+- Admin tool, moderation actions and forced Display Name rename: owned by `ff-8-admin-moderation` (FR-25).
+- Log out button on end screens: delivered by `ff-4-core-gameplay` as part of its end screens (FR-2 shared-machine protections, D-29).
 - Internet hosting: Release 1 is local-only (D-24).
 - Social providers other than Google (D-1).
 - Self-service data export: data copies are delivered manually by the Admin (FR-23, §9.2).
@@ -116,7 +116,7 @@ This Epic PRD covers the gate to Vention Holiday Invaders: how a Player gets an 
   Olga, a developer at Vention, joins the December team demo. At the demo machine she opens the game in Chrome and lands on the **Login page**. She clicks "Continue with Google" and picks her account. She confirms she is 16 or older, accepts the Terms and Privacy Notice, chooses a Display Name, and arrives at the **Mode Select** screen.
   - **Edge case:** if she declines Google consent, she returns to the Login page with a neutral message and can use email registration instead. Her scores then appear on the Leaderboard only after she verifies her email.
 
-*Applicability note:* Applies to the sign-up and onboarding portion of UJ-1, up to arriving at Mode Select; the first Run, Game Over and the Leaderboard result belong to `core-gameplay` (and the Leaderboard display to `leaderboard`). In the edge case, this epic delivers the declined-consent return and email registration; Leaderboard visibility after verification belongs to `leaderboard`.
+*Applicability note:* Applies to the sign-up and onboarding portion of UJ-1, up to arriving at Mode Select; the first Run, Game Over and the Leaderboard result belong to `ff-4-core-gameplay` (and the Leaderboard display to `ff-7-leaderboard`). In the edge case, this epic delivers the declined-consent return and email registration; Leaderboard visibility after verification belongs to `ff-7-leaderboard`.
 
 - **UJ-2. Pavel resets a forgotten password.**
   Pavel registered with email two weeks ago and can't remember the password. On the Login page he clicks "Forgot password?" and enters his email. He receives a reset email and follows the link. He sets a new password and is logged in.
@@ -140,7 +140,7 @@ A visitor can create an Account with email, password and Display Name, and verif
 - A verification email with a single-use link is sent on registration. The link is valid for 24 hours, and the Player can request a new one from Mode Select. [ASSUMPTION: 24 h.]
 - Until the Account is Verified, the Player can play and their Checkpoints, Banked Scores and Best Scores are saved, but the Player doesn't appear on the Leaderboard. Mode Select shows a "Verify your email to join the Leaderboard" banner. Once Verified, their existing Best Scores appear on the Leaderboard.
 
-*Applicability note:* This epic delivers registration, the verification email and link, the Verified flag, and the verify-email banner content with its Resend action; placing the banner on Mode Select, saving progress for unverified Players and hiding them from the Leaderboard take effect in `campaign-progress` and `leaderboard`.
+*Applicability note:* This epic delivers registration, the verification email and link, the Verified flag, and the verify-email banner content with its Resend action; placing the banner on Mode Select, saving progress for unverified Players and hiding them from the Leaderboard take effect in `ff-5-campaign-progress` and `ff-7-leaderboard`.
 
 #### FR-2: Email login and logout
 A registered Player can log in with email and password, and log out.
@@ -193,7 +193,7 @@ Players are informed how their data is used, agree to the terms, meet the minimu
 - A Player can request a copy of their data via the contact in the Privacy Notice. The Admin delivers it in a machine-readable format within 30 days [ASSUMPTION]. There is no self-service export in Release 1.
 - Only strictly necessary cookies or storage (the session) are used, with no third-party analytics or advertising trackers, so no cookie-consent banner is required. [ASSUMPTION — confirm with legal, OQ-15.]
 
-*Applicability note:* This epic delivers the Privacy Notice and Terms, the age confirmation, the Account deletion flow and the erasure trigger; removal from the Leaderboard, deletion of Run records and rejected-submission logs, and pseudonymisation of Admin audit entries take effect in `leaderboard`, `campaign-progress` and `admin-moderation`.
+*Applicability note:* This epic delivers the Privacy Notice and Terms, the age confirmation, the Account deletion flow and the erasure trigger; removal from the Leaderboard, deletion of Run records and rejected-submission logs, and pseudonymisation of Admin audit entries take effect in `ff-7-leaderboard`, `ff-5-campaign-progress` and `ff-8-admin-moderation`.
 
 #### FR-26: Abuse controls
 Entry points are protected against mass sign-ups, and from the Public Release also against bots.

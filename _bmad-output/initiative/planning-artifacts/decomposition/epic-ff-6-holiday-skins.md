@@ -1,17 +1,17 @@
 ---
-id: "holiday-skins"
+id: "ff-6-holiday-skins"
 title: "Three Holiday Mode Skins and content"
 kind: epic
 type: "Epic"
-status: approved
+status: published
 parent_kind: "initiative"
-parent_tracker_id: ""
-parent_tracker_url: ""
-tracker_id: ""
-tracker_url: ""
+parent_tracker_id: "FF-1"
+parent_tracker_url: "https://forge-first-project.youtrack.cloud/issue/FF-1"
+tracker_id: "FF-6"
+tracker_url: "https://forge-first-project.youtrack.cloud/issue/FF-6"
 created_at: "2026-12-18T10:05:07Z"
-last_updated: "2026-12-18T10:05:07Z"
-last_synced: ""
+last_updated: "2026-12-18T10:29:09Z"
+last_synced: "2026-12-18T10:29:09Z"
 source_documents:
   - path: "_bmad-output/initiative/planning-artifacts/prd-FF-1/prd.md"
     kind: "initiative-prd"
@@ -88,13 +88,13 @@ Each Holiday Mode of Vention Holiday Invaders is fully presented in its own Skin
 
 ## Dependencies
 
-- Depends on `core-gameplay`: the playfield and HUD that each Skin is drawn into (Hero, Projectiles, Formation, Cover Shields, Bonus Target, Power-ups, HUD).
-- Consumes from `campaign-progress`: which Levels are Boss Levels, so that each mode has 3 Bosses for Levels 1–30 and one background per block of 10 Levels.
+- Depends on [FF-4](https://forge-first-project.youtrack.cloud/issue/FF-4): the playfield and HUD that each Skin is drawn into (Hero, Projectiles, Formation, Cover Shields, Bonus Target, Power-ups, HUD).
+- Consumes from [FF-5](https://forge-first-project.youtrack.cloud/issue/FF-5): which Levels are Boss Levels, so that each mode has 3 Bosses for Levels 1–30 and one background per block of 10 Levels.
 
 ## Out Of Scope
 
-- Gameplay mechanics (Hero control, Formation behavior, Cover Shield erosion, Bonus Target and Power-up behavior) — owned by `core-gameplay`.
-- Level data, difficulty curve and Boss parameters (health, attack patterns as data) — owned by `campaign-progress`.
+- Gameplay mechanics (Hero control, Formation behavior, Cover Shield erosion, Bonus Target and Power-up behavior) — owned by `ff-4-core-gameplay`.
+- Level data, difficulty curve and Boss parameters (health, attack patterns as data) — owned by `ff-5-campaign-progress`.
 - Legal confirmation that AI-assisted assets meet "original to this project" and the cultural-sensitivity review of the three Skins — Public Release gates (NFR-LEG-3, D-26, OQ-16).
 - Content for Levels 31–100 (7 further Bosses per mode and their backgrounds) — later Release Phases (§9.2, §9.3).
 - An item-level visual direction document (optional `DESIGN.md` for look-and-feel, palette, audio mood and final asset inventory) — not written; EXPERIENCE.md leaves visual identity to it.
@@ -150,10 +150,10 @@ Canonical NFR definitions live in the parent PRD § Non-Functional Requirements.
 | NFR | Epic-specific applicability |
 |---|---|
 | NFR-PERF-3 | Only the Skin loading part applies here: each mode's Skin assets load on demand with a loading indicator in no more than 5 s; the Login page first-load target belongs elsewhere. |
-| NFR-A11Y-2 | Skin visual effects (fireworks, lasers, Boss effects) must not produce full-screen flashing faster than 3 times per second; gameplay-moment behavior is owned by `core-gameplay`. |
+| NFR-A11Y-2 | Skin visual effects (fireworks, lasers, Boss effects) must not produce full-screen flashing faster than 3 times per second; gameplay-moment behavior is owned by `ff-4-core-gameplay`. |
 | NFR-LEG-1 | Every art and audio asset of the three Skins is original and has a provenance record in Release 1. |
 | NFR-LEG-2 | Skin themes and characters (for example cartoon-style devils and bonfires) stay light-hearted and suitable for a 16+ general audience. |
 | NFR-LEG-3 | Applies only as a Public Release gate: legal originality confirmation and cultural-sensitivity review of the three Skins, in particular the red-star imagery; not a Release 1 requirement. |
-| NFR-MNT-2 | Each Skin is a self-contained per-mode asset pack, so a new Holiday Mode can be added by supplying a new Skin and data set; the core-gameplay side belongs to `core-gameplay`. |
+| NFR-MNT-2 | Each Skin is a self-contained per-mode asset pack, so a new Holiday Mode can be added by supplying a new Skin and data set; the core-gameplay side belongs to `ff-4-core-gameplay`. |
 | NFR-EVO-2 | The Skin model must not rule out later entitlements such as premium Skins; no monetization in Release 1. |
 | NFR-EVO-3 | Any user-facing text in the Skin loading surface (for example "Couldn't load assets.") is externalized for later localization. |
