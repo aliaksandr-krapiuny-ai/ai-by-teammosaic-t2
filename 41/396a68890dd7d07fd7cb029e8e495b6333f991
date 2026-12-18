@@ -1,0 +1,22 @@
+_bmad-output/initiative/planning-artifacts/architecture/initiative-architecture.md
+  s_b379107d54c9e3::t_2c9f2965a075af 206-214,216-219
+  s_b379107d54c9e3::t_6457d7e3f8e9fb 21-22
+  s_b379107d54c9e3::t_99b2e2699a9879 4,33,47,61,75,89,103,117,135,173,187,205,215
+  s_b379107d54c9e3::t_22f900834542d5 1-3,5-20,23-32,34-46,48-60,62-74,76-88,90-102,104-116,118-134,136-172,174-186,188-204
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "41396a68890dd7d07fd7cb029e8e495b6333f991",
+  "prompts": {},
+  "sessions": {
+    "s_b379107d54c9e3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c40dd999-7f97-4f58-b086-cea1c621cc1a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Aliaksandr Krapiuny <Aliaksandr.Krapiuny@ventionteams.com>"
+    }
+  }
+}
