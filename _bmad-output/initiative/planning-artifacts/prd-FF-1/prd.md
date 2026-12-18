@@ -17,7 +17,7 @@ The source requirements are the FF-1 description, plus the scope decisions confi
 
 **Release framing:** the first release (**Release 1**) is a **local-only MVP**: it runs on one machine with no internet hosting, and the project team, QA, stakeholders and Vention colleagues play it there (D-24, D-25). It ships **Levels 1–30** of every Holiday Mode. A later **Public Release** puts the game on the internet. Further Levels follow in later **Release Phases** up to Level 100. All FRs apply from Release 1, except where an FR names the Public Release. Content counts (Levels, Bosses) are limited to the Available Levels of each Release Phase.
 
-**Status:** decomposition is not blocked. Release 1 blockers: OQ-15a and OQ-17. Public Release blockers: OQ-15b and OQ-16, plus the Release 1 exit criteria (§9.1, §11.2).
+**Status:** decomposition is not blocked. No open question blocks Release 1. Public Release blockers: OQ-15b and OQ-16 (approved AI tools), plus the Release 1 exit criteria (§9.1, §11.2).
 
 How to read it: terms in **§3 Glossary** are used verbatim everywhere else. Features (§4) group globally numbered functional requirements, **FR-1 … FR-N**. Each FR carries testable **Acceptance criteria**. Cross-cutting non-functional requirements are in §5. Anything inferred rather than confirmed is tagged inline as `[ASSUMPTION]` and collected in §11.3.
 
@@ -573,17 +573,18 @@ Desktop web browser only (FF-1), keyboard input. Release 1 runs locally on one m
 | D-29 | In Release 1 the session ends when the browser closes, because Players share the demo machine. The 30-day persistent session applies from the Public Release. Release 1 adds an idle timeout, Log out on end screens, Google's account picker and no saved passwords (FR-2, FR-3). | 2026-12-18 | Shared demo machine |
 | D-30 | In Release 1, email verification and password reset prove only access to the shared test inbox on the demo machine. The Account-takeover risk this opens is accepted for Release 1. | 2026-12-18 | Review: shared test inbox |
 | D-31 | The Public Release starts with an empty database. Release 1 data is not migrated and is deleted when the MVP ends. | 2026-12-18 | Review: Release 1 data |
+| D-32 | The dev team acts as Admin for moderation, Account deletion and data requests. | 2026-12-18 | OQ-15a |
+| D-33 | The dev team performs the AI-asset licensing and cultural-sensitivity reviews (NFR-LEG-1, NFR-LEG-3). | 2026-12-18 | OQ-16 (who reviews) |
+| D-34 | The dev team creates and owns the Google Cloud project and the OAuth client for Google sign-in (FR-3). | 2026-12-18 | OQ-17 |
 
 ### 11.2 Open Questions
 
 - **OQ-13 (Release Phases):** What is the block size and cadence of the Release Phases after Release 1 (for example +10 Levels per phase, or +35 twice)? This drives Epic planning for content. *Not blocking for Release 1.*
-- **OQ-15 (Admin and legal):**
-  - **OQ-15a (Admin):** Who acts as Admin for moderation, Account deletion and data requests? *Blocks Release 1, not decomposition.*
+- **OQ-15 (legal):**
   - **OQ-15b (legal):** Who is the legal/DPO contact for the Privacy Notice, Terms and the analytics and cookie basis? *Blocks the Public Release, not Release 1 or decomposition.*
-- **OQ-16 (asset review):** Who performs the AI-asset licensing and cultural-sensitivity reviews (NFR-LEG-1, NFR-LEG-3), and which AI tools are approved for commercial-use assets? *Blocks the Public Release, not Release 1 or decomposition.*
-- **OQ-17 (Google OAuth client):** Who creates and owns the Google Cloud project and the OAuth client that Google sign-in (FR-3) needs in Release 1? *Blocks Google sign-in in Release 1, not decomposition.*
+- **OQ-16 (approved AI tools):** Which AI tools are approved for commercial-use assets? The reviewer is decided (D-33). *Blocks the Public Release, not Release 1 or decomposition.*
 
-*Resolved, with the decision in the "Resolves" column of §11.1:* OQ-1 seasonality of modes · OQ-2 score on a resumed Run · OQ-3 email verification · OQ-4 Google linking to email Accounts · OQ-5 privacy regime and data rights · OQ-6 content after Level 100 · OQ-7 Leaderboard size · OQ-8 anti-cheat depth · OQ-9 monetization · OQ-10 UI languages · OQ-11 who produces art and audio · OQ-12 audience and hosting · OQ-14 how to restrict an internal release.
+*Resolved, with the decision in the "Resolves" column of §11.1:* OQ-1 seasonality of modes · OQ-2 score on a resumed Run · OQ-3 email verification · OQ-4 Google linking to email Accounts · OQ-5 privacy regime and data rights · OQ-6 content after Level 100 · OQ-7 Leaderboard size · OQ-8 anti-cheat depth · OQ-9 monetization · OQ-10 UI languages · OQ-11 who produces art and audio · OQ-12 audience and hosting · OQ-14 how to restrict an internal release · OQ-15a who acts as Admin · OQ-17 Google OAuth client owner.
 
 ### 11.3 Assumptions Index
 

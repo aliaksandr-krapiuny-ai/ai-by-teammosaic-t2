@@ -514,7 +514,7 @@ Edge: failure → "Couldn't delete your account — try again." inline, nothing 
 ## Open Questions
 
 - Admin sign-in: Release 1 uses an Admin account created by a script, with its own login separate from Player login (initiative architecture ADR5). This file covers the Admin tool only after sign-in, plus the access-denied rule.
-- Data-copy contact address shown in the Account menu and Privacy Notice depends on OQ-15a (who acts as Admin, a Release 1 blocker) and OQ-15b (DPO).
+- Data-copy contact address shown in the Account menu and Privacy Notice depends on OQ-15b (DPO); the dev team acts as Admin (PRD D-32, resolves OQ-15a).
 - Final Privacy Notice and Terms text depends on legal review (OQ-15b), before the Public Release. Release 1 shows draft texts that say all Release 1 data is deleted when the MVP ends (PRD D-31).
 - Mid-Run session expiry: re-login in an overlay without leaving the end screen is preferred; whether it is possible depends on the auth architecture. Until then the fallback (warn, then leave the page and lose the unsaved score) applies.
 - Incomplete onboarding: an Account created by Google login that never finishes onboarding (for example, an under-16 visitor) is kept under NFR-PRIV-2; whether it should be purged sooner is a PRD decision (FR-3, FR-23, NFR-PRIV-2).
@@ -588,3 +588,4 @@ NFR rows quote the first sentence of each PRD NFR in full.
 | date | ticket | changed screens |
 |---|---|---|
 | 2026-12-18 | FF-1 | Release 1 becomes a local-only MVP on a shared demo machine (PRD D-24…D-31): Foundation (Release scope); Registration form and Forgot password (bot check from the Public Release only); End screens (Log out); Login page (Google account picker); Any authenticated screen (session ends on browser close, 10-minute idle logout); Key Flows 1, 2, 3 and 5; Open Questions; Requirement coverage. |
+| 2026-12-18 | FF-1 | Open Questions: the dev team acts as Admin (PRD D-32, resolves OQ-15a). No screen changes. |
