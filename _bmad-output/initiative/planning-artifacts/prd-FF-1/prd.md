@@ -2,7 +2,7 @@
 title: Vention Holiday Invaders
 status: final
 created: 2026-12-14
-updated: 2026-12-15
+updated: 2026-12-18
 tracker_id: "FF-1"
 ticket: "FF-2"
 ---
@@ -13,11 +13,11 @@ ticket: "FF-2"
 
 This PRD defines the product requirements for the Initiative **FF-1 "Vention Holiday Invaders"**. It was authored under the PO Flow ticket FF-2. It serves the product owner, QA, UX, and the architects and teams who will receive Epics and User Stories when `vention-decomposition-flow` splits this Initiative.
 
-The source requirements are the FF-1 description, plus the scope decisions confirmed with the product owner on 2026-12-14 and 2026-12-15 (§11.1). No UX, design or architecture artifacts exist yet. The game repository (`sources/forge-first-project`) is empty, so this is a greenfield product.
+The source requirements are the FF-1 description, plus the scope decisions confirmed with the product owner on 2026-12-14, 2026-12-15 and 2026-12-18 (§11.1). The Initiative UX design (`design/EXPERIENCE.md`) and the initiative architecture (`architecture/initiative-architecture.md`) build on this PRD. The game repository (`sources/forge-first-project`) is empty, so this is a greenfield product.
 
-**Release framing:** the first release (**Release 1**) is **public on the internet** and ships **Levels 1–30** of every Holiday Mode. Further Levels follow in later **Release Phases** up to Level 100. All FRs apply from Release 1. Content counts (Levels, Bosses) are limited to the Available Levels of each Release Phase.
+**Release framing:** the first release (**Release 1**) is a **local-only MVP**: it runs on one machine with no internet hosting, and the project team, QA, stakeholders and Vention colleagues play it there (D-24, D-25). It ships **Levels 1–30** of every Holiday Mode. A later **Public Release** puts the game on the internet. Further Levels follow in later **Release Phases** up to Level 100. All FRs apply from Release 1, except where an FR names the Public Release. Content counts (Levels, Bosses) are limited to the Available Levels of each Release Phase.
 
-**Status:** decomposition is not blocked. Launch blockers: OQ-15 and OQ-16 (§11.2).
+**Status:** decomposition is not blocked. Release 1 blockers: OQ-15a and OQ-17. Public Release blockers: OQ-15b and OQ-16, plus the Release 1 exit criteria (§9.1, §11.2).
 
 How to read it: terms in **§3 Glossary** are used verbatim everywhere else. Features (§4) group globally numbered functional requirements, **FR-1 … FR-N**. Each FR carries testable **Acceptance criteria**. Cross-cutting non-functional requirements are in §5. Anything inferred rather than confirmed is tagged inline as `[ASSUMPTION]` and collected in §11.3.
 
@@ -27,7 +27,7 @@ How to read it: terms in **§3 Glossary** are used verbatim everywhere else. Fea
 
 Three Holiday Modes ship: **Christmas / New Year**, **Saint Valentine's Day** and **Defender of the Fatherland Day**. Each mode is a 100-**Level** campaign with a **Boss Level** every 10th Level, delivered in phases starting with Levels 1–30. Progress and score are saved per mode, so a long campaign can be played across many sessions.
 
-Players compete on a public **Leaderboard**, ranked per Holiday Mode and overall. That gives a reason to return across holidays and to master all three modes rather than one. The feel is festive and light-hearted, a familiar arcade classic dressed up for each holiday.
+Players compete on a shared **Leaderboard**, ranked per Holiday Mode and overall. That gives a reason to return across holidays and to master all three modes rather than one. The feel is festive and light-hearted, a familiar arcade classic dressed up for each holiday.
 
 ## 2. Target User
 
@@ -44,21 +44,22 @@ Players compete on a public **Leaderboard**, ranked per Holiday Mode and overall
 - Mobile and tablet players. Desktop browser only (§7).
 - Players who want to play anonymously. An **Account** is required to play (D-2).
 - Players looking for multiplayer, co-op or real-time PvP.
+- Release 1 only: anyone who is not at the demo machine. Release 1 is not reachable from the internet (D-24).
 
 ### 2.3 Key User Journeys
 
 - **UJ-1. Olga signs up with Google and starts her first Christmas Run.**
-  Olga, a developer at Vention, sees the game link in a December team chat. She opens it in Chrome on her laptop and lands on the **Login page**. She clicks "Continue with Google" and picks her account. She confirms she is 16 or older, accepts the Terms and Privacy Notice, chooses a Display Name, and arrives at the **Mode Select** screen. She picks Christmas / New Year and plays Level 1 as Santa in his sleigh, shooting party poppers at devils.
+  Olga, a developer at Vention, joins the December team demo. At the demo machine she opens the game in Chrome and lands on the **Login page**. She clicks "Continue with Google" and picks her account. She confirms she is 16 or older, accepts the Terms and Privacy Notice, chooses a Display Name, and arrives at the **Mode Select** screen. She picks Christmas / New Year and plays Level 1 as Santa in his sleigh, shooting party poppers at devils.
   - **Climax:** the first Formation clears and "Level 2" appears with her score.
   - **Resolution:** she loses all three Lives on Level 4. The Game Over screen shows her Run Score and her new Best Score, already visible on the Leaderboard.
   - **Edge case:** if she declines Google consent, she returns to the Login page with a neutral message and can use email registration instead. Her scores then appear on the Leaderboard only after she verifies her email.
 
 - **UJ-2. Pavel resets a forgotten password.**
-  Pavel registered with email two weeks ago and can't remember the password. On the Login page he clicks "Forgot password?", passes the bot check and enters his email. He receives a reset email and follows the link. He sets a new password and is logged in.
+  Pavel registered with email two weeks ago and can't remember the password. On the Login page he clicks "Forgot password?" and enters his email. He receives a reset email and follows the link. He sets a new password and is logged in.
   - **Edge case:** if the link is older than its validity window or was already used, he sees "link expired" and can request a new one.
 
 - **UJ-3. Olga returns, keeps her score and beats the Level 20 boss.**
-  Already logged in (persistent session), Olga picks Christmas / New Year. Her Checkpoint is Level 11. The tile shows **Continue from Level 11 — 18,400 pts**, which is her **Banked Score**. She continues, and her Run Score starts at 18,400. She later faces the Level 20 **Boss**, a large devil with a health bar and its own attack patterns.
+  A few days later Olga logs in again at the demo machine and picks Christmas / New Year. Her Checkpoint is Level 11. The tile shows **Continue from Level 11 — 18,400 pts**, which is her **Banked Score**. She continues, and her Run Score starts at 18,400. She later faces the Level 20 **Boss**, a large devil with a health bar and its own attack patterns.
   - **Climax:** the Boss is destroyed, a Boss bonus is added, and her Checkpoint advances to Level 21 with her new Run Score banked.
   - **Resolution:** she loses her last Life on Level 23. Her Best Score updates to the higher Run Score, and the next Continue starts from Level 21 with the newly Banked Score.
 
@@ -69,7 +70,7 @@ Players compete on a public **Leaderboard**, ranked per Holiday Mode and overall
 
 - **Player** — A person using the game through an Account.
 - **Admin** — A staff member with permission to moderate the Leaderboard and Display Names, and to handle data requests (FR-25). Not a Player role.
-- **Account** — A Player's identity. It is created by email registration or by Google social login (one Account per email address). It holds a unique **Display Name** shown on the Leaderboard. An Account is **Verified** once its email is confirmed: by the verification link (FR-1), by a password reset (FR-4), or by a Google login with a Google-verified email (FR-3).
+- **Account** — A Player's identity. It is created by email registration or by Google social login (one Account per email address). It holds a unique **Display Name** shown on the Leaderboard. An Account is **Verified** once its email is confirmed: by the verification link (FR-1), by a password reset (FR-4), or by a Google login with a Google-verified email (FR-3). In Release 1, a verification link or password reset proves only access to the shared test inbox on the demo machine, not ownership of the email (D-30).
 - **Login page** — The entry screen for registration, login, social login and password reset. All other screens require an authenticated session.
 - **Holiday Mode** — One of three independent game campaigns: Christmas / New Year, Saint Valentine's Day, Defender of the Fatherland Day. Each has its own Skin, Levels, Checkpoint, Banked Score and Best Score.
 - **Skin** — The full visual and audio theme of a Holiday Mode: Hero, Weapons, Enemies, Bosses, Power-ups, Cover Shields, backgrounds, UI accents, music and SFX.
@@ -79,6 +80,7 @@ Players compete on a public **Leaderboard**, ranked per Holiday Mode and overall
 - **Enemy** — A hostile unit in a Formation. Enemy **types** differ in toughness and point value.
 - **Formation** — The grid of Enemies in a Level. It moves side to side, steps down at the screen edge, and fires back.
 - **Level** — One stage of a Holiday Mode, numbered 1–100. Cleared when every Enemy (or the Boss) is destroyed.
+- **Public Release** — The first release hosted on the internet, after the local-only Release 1 (D-24). It adds the bot check (FR-26), availability targets (NFR-REL-2) and the legal and asset-review launch gates (D-26).
 - **Release Phase** — A delivery increment that makes a further contiguous block of Levels available in every Holiday Mode. Release 1 ships Levels 1–30.
 - **Available Levels** — The Levels shipped so far (Release 1: 1–30). The **Last Available Level** is the highest of them.
 - **Boss Level** — Every 10th Level (10, 20 … 100). It features a single **Boss** with a health bar and distinct attack patterns instead of a standard Formation. There are 10 Bosses per Holiday Mode, 3 of them in Release 1.
@@ -98,7 +100,7 @@ Players compete on a public **Leaderboard**, ranked per Holiday Mode and overall
 
 ### 4.1 Accounts & Login
 
-**Description:** The Login page is the gate to the game. A Player can register with email and password, or use Google social login, which creates the Account on first use. Every new Player confirms the minimum age and accepts the Terms of Use and Privacy Notice. Email-registered Players can play straight away, but appear on the Leaderboard only after verifying their email (D-6). Logged-in Players stay logged in across browser restarts until they log out or the session expires. A Player who forgot their password resets it by email. Realizes UJ-1, UJ-2.
+**Description:** The Login page is the gate to the game. A Player can register with email and password, or use Google social login, which creates the Account on first use. Every new Player confirms the minimum age and accepts the Terms of Use and Privacy Notice. Email-registered Players can play straight away, but appear on the Leaderboard only after verifying their email (D-6). From the Public Release, logged-in Players stay logged in across browser restarts until they log out or the session expires; in Release 1 the session ends when the browser closes (D-29). A Player who forgot their password resets it by email. Realizes UJ-1, UJ-2.
 
 **Functional Requirements:**
 
@@ -106,8 +108,8 @@ Players compete on a public **Leaderboard**, ranked per Holiday Mode and overall
 A visitor can create an Account with email, password and Display Name, and verify the email. Realizes UJ-1 (edge case).
 
 **Acceptance criteria:**
-- Registration requires a valid email, a password meeting the password policy (NFR-SEC-2), a unique Display Name, a passed bot check (FR-26), confirmation of the minimum age, and acceptance of the Terms of Use and Privacy Notice (FR-23). On success, the Player is logged in and taken to Mode Select.
-- An email that already belongs to an Account is rejected with "An account with this email already exists — log in or reset your password". [ASSUMPTION: this email-enumeration risk is accepted, and mitigated by the bot check and rate limits (FR-26, NFR-SEC-3).]
+- Registration requires a valid email, a password meeting the password policy (NFR-SEC-2), a unique Display Name, confirmation of the minimum age, and acceptance of the Terms of Use and Privacy Notice (FR-23). On success, the Player is logged in and taken to Mode Select.
+- An email that already belongs to an Account is rejected with "An account with this email already exists — log in or reset your password". [ASSUMPTION: this email-enumeration risk is accepted, and mitigated by rate limits (FR-26, NFR-SEC-3), and from the Public Release also by the bot check.]
 - A Display Name that is taken, shorter than 3 or longer than 20 characters, or fails the profanity filter is rejected with a field-level error. [ASSUMPTION: 3–20 characters.]
 - A verification email with a single-use link is sent on registration. The link is valid for 24 hours, and the Player can request a new one from Mode Select. [ASSUMPTION: 24 h.]
 - Until the Account is Verified, the Player can play and their Checkpoints, Banked Scores and Best Scores are saved, but the Player doesn't appear on the Leaderboard. Mode Select shows a "Verify your email to join the Leaderboard" banner. Once Verified, their existing Best Scores appear on the Leaderboard.
@@ -118,8 +120,9 @@ A registered Player can log in with email and password, and log out.
 **Acceptance criteria:**
 - Correct credentials take the Player to Mode Select. Incorrect ones show one generic error that does not reveal which field was wrong.
 - After 5 consecutive failed attempts for an email, further attempts are throttled for 15 minutes (NFR-SEC-3). [ASSUMPTION: thresholds.]
-- The session persists across browser restarts for up to 30 days of inactivity. [ASSUMPTION.]
+- From the Public Release, the session persists across browser restarts for up to 30 days of inactivity. [ASSUMPTION.] In Release 1, where Players share the demo machine, the session ends when the browser closes (D-29).
 - Logout ends the session. Any game screen then redirects to the Login page.
+- Release 1 shared-machine protections (D-29): the session also ends after 10 minutes without input outside a Run [ASSUMPTION: 10 min]; every end screen offers Log out; the login form asks the browser not to save passwords.
 
 #### FR-3: Google social login (trusted provider)
 A visitor can register or log in with a Google account. Google is treated as a trusted identity provider (D-7, D-18). Realizes UJ-1.
@@ -127,6 +130,7 @@ A visitor can register or log in with a Google account. Google is treated as a t
 **Acceptance criteria:**
 - On first Google login, an Account is created from the Google-verified email and is Verified. Before reaching Mode Select, the Player confirms the minimum age, accepts the Terms of Use and Privacy Notice, and chooses a Display Name under the same rules as FR-1 (unique, 3–20 characters, profanity filter).
 - A later Google login with the same Google identity opens the same Account.
+- In Release 1, "Continue with Google" always shows Google's account picker, so the next Player on the demo machine is never signed in as the previous one (D-29).
 - If the Google-verified email matches an existing **Verified** email Account, the Google identity is linked to it automatically. Its password keeps working, and progress and scores are kept.
 - If the Google-verified email matches an existing **unverified** email Account, the Google identity is linked and takes over that Account. The existing password is removed, every other session of the Account is ended, and the Account becomes Verified. Progress and scores are kept. The owner can set a password again through password reset (FR-4). This closes the path where someone pre-registers another person's email.
 - If the Google account's email is not verified by Google, no Account is created or linked, and the Player is asked to use email registration.
@@ -137,10 +141,10 @@ A visitor can register or log in with a Google account. Google is treated as a t
 A Player can reset a forgotten password, or set one for a Google-created Account. Realizes UJ-2.
 
 **Acceptance criteria:**
-- "Forgot password?" requires a passed bot check (FR-26). It accepts an email and always shows the same confirmation, whether or not the Account exists.
+- "Forgot password?" accepts an email and always shows the same confirmation, whether or not the Account exists.
 - For an existing Account, a reset email with a single-use link is sent. The link is valid for 60 minutes. [ASSUMPTION.]
 - A used or expired link shows "link expired" with an option to request a new one.
-- Setting a new password that meets the policy logs the Player in, marks the Account Verified (the link proves ownership of the email), and ends all of the Account's other sessions.
+- Setting a new password that meets the policy logs the Player in, marks the Account Verified (from the Public Release, the link proves ownership of the email; in Release 1 see D-30), and ends all of the Account's other sessions.
 
 #### FR-5: Access control
 Only authenticated Players can reach Mode Select, gameplay and the Leaderboard (D-2).
@@ -179,7 +183,7 @@ Each Holiday Mode is fully presented in its own Skin, with a festive, classic-ar
 - Each mode's Hero, Weapons and Enemies match the table above. The spread-shot Power-up fires that mode's spread-shot weapon.
 - Each mode has a visually distinct Boss for every Boss Level among its Available Levels (3 per mode in Release 1, 10 at Level 100).
 - The product owner signs off each mode's Skin against the look-and-feel direction (festive, light-hearted, recognizably classic fixed-shooter) before the mode ships (D-22). The direction itself — references, palette, audio mood — is defined in the UX stage (`bmad-ux` DESIGN.md).
-- All art and audio are original to this project, and each asset passes the asset provenance and licensing review (NFR-LEG-1, D-13).
+- All art and audio are original to this project, and every asset has a provenance record. From the Public Release, each asset passes the licensing review (NFR-LEG-1, D-13, D-26).
 - Release 1 content per mode, at minimum: 4 Enemy types, 1 Bonus Target, 4 Power-up sprites, 3 Bosses, 3 backgrounds (one per block of 10 Levels), 2 music tracks (gameplay and Boss), and a full SFX set. [ASSUMPTION: the final inventory is set in the UX stage (`bmad-ux` DESIGN.md) and sizes the Skin Epics.]
 
 ### 4.3 Core Gameplay
@@ -342,7 +346,7 @@ The Leaderboard reflects new Best Scores promptly.
 
 ### 4.7 Privacy & Legal
 
-**Description:** Release 1 is public (D-14), so the GDPR and legal baseline ships with it (D-16, D-23).
+**Description:** Release 1 stores real testers' Accounts, so the privacy features ship with it (D-16, D-26). The legal review of the Privacy Notice and Terms is a Public Release gate.
 
 **Functional Requirements:**
 
@@ -350,7 +354,7 @@ The Leaderboard reflects new Best Scores promptly.
 Players are informed how their data is used, agree to the terms, meet the minimum age, and can exercise their data rights.
 
 **Acceptance criteria:**
-- The Login page and the registration screen link to a **Privacy Notice** and **Terms of Use**, both reviewed by legal before Release 1 (OQ-15). The Privacy Notice states what is collected (email, Display Name, Google account identifier, password hash, age and Terms acceptance records, Checkpoints, scores, Run records, rejected-submission logs, moderation flags, Admin audit entries naming the Player, IP addresses used for rate limits, first-party usage events), why, how long it is kept (NFR-PRIV-2), the legal basis, and how to contact the Admin.
+- The Login page and the registration screen link to a **Privacy Notice** and **Terms of Use**, both reviewed by legal before the Public Release (OQ-15, D-26). Release 1 uses draft texts. The Release 1 Privacy Notice states that all Release 1 data is deleted when the MVP ends (D-31). The Privacy Notice states what is collected (email, Display Name, Google account identifier, password hash, age and Terms acceptance records, Checkpoints, scores, Run records, rejected-submission logs, moderation flags, Admin audit entries naming the Player, IP addresses used for rate limits, first-party usage events), why, how long it is kept (NFR-PRIV-2), the legal basis, and how to contact the Admin.
 - For every new Account, email or Google, the Player must confirm they are **16 or older** and accept the Terms of Use and Privacy Notice before reaching Mode Select. The acceptance and its version are recorded with a timestamp. [ASSUMPTION: self-declared age, 16+ as the EU-wide safe default.]
 - A logged-in Player can delete their Account from an Account menu, after a confirmation step. The Account leaves the Leaderboard immediately, and its personal data is erased within 30 days [ASSUMPTION]. Run records and rejected-submission logs of the Account are deleted, and Admin audit entries keep only a pseudonymous ID for it.
 - A Player can request a copy of their data via the contact in the Privacy Notice. The Admin delivers it in a machine-readable format within 30 days [ASSUMPTION]. There is no self-service export in Release 1.
@@ -358,7 +362,7 @@ Players are informed how their data is used, agree to the terms, meet the minimu
 
 ### 4.8 Fair Play, Moderation & Abuse Controls
 
-**Description:** A public Release 1 also needs score integrity, moderation and protection against bots (D-17, D-23). Server-authoritative anti-cheat is deferred (§9.3).
+**Description:** The Leaderboard needs score integrity and moderation from Release 1 (D-17). Protection against bots is completed by the bot check at the Public Release (D-28). Server-authoritative anti-cheat is deferred (§9.3).
 
 **Functional Requirements:**
 
@@ -386,11 +390,11 @@ An Admin can correct the Leaderboard and moderate Display Names.
 - An internal admin tool with minimal UI is acceptable in Release 1. [ASSUMPTION.]
 
 #### FR-26: Abuse controls
-Public entry points are protected against bots and mass sign-ups.
+Entry points are protected against mass sign-ups, and from the Public Release also against bots.
 
 **Acceptance criteria:**
-- Registration and password reset require passing a bot check (a CAPTCHA or an equivalent challenge). [ASSUMPTION: the provider is chosen in architecture.]
-- Registrations, verification-email resends and reset requests are rate-limited per IP and per email (NFR-SEC-3).
+- From the Public Release, registration and password reset require passing a bot check (a CAPTCHA or an equivalent challenge). Release 1 has no bot check (D-28). [ASSUMPTION: the provider is chosen in architecture for the Public Release.]
+- Registrations, verification-email resends and reset requests are rate-limited per email and per Account (NFR-SEC-3). From the Public Release they are also rate-limited per IP. Release 1 has no per-IP limits, because every Player uses the same machine. [ASSUMPTION: limit values are set in architecture.]
 - Display Names pass a profanity filter at email registration (FR-1), at Google onboarding (FR-3) and on rename (FR-25).
 
 ## 5. Cross-Cutting Non-Functional Requirements
@@ -404,7 +408,7 @@ Public entry points are protected against bots and mass sign-ups.
 
 ### 5.2 Security
 
-- **NFR-SEC-1:** All traffic uses HTTPS. Passwords are stored only as salted hashes with a modern adaptive algorithm.
+- **NFR-SEC-1:** All traffic over a network uses HTTPS. Release 1 on `localhost` is exempt. Passwords are stored only as salted hashes with a modern adaptive algorithm.
 - **NFR-SEC-2:** Password policy: at least 8 characters, and checked against a common-password list. [ASSUMPTION.]
 - **NFR-SEC-3:** Login, registration, verification-email, password-reset and Run endpoints are rate-limited (FR-2, FR-24, FR-26).
 - **NFR-SEC-4:** Score, Banked Score and Checkpoint integrity is enforced server-side as in FR-24. The client is never trusted as the sole source of a score.
@@ -412,7 +416,7 @@ Public entry points are protected against bots and mass sign-ups.
 
 ### 5.3 Privacy
 
-- **NFR-PRIV-1:** GDPR-compliant handling, since Release 1 is public and open to EU residents. Data minimization: only the data listed in FR-23 AC1 is stored. Email is never shown to other Players. Only the Display Name appears on the Leaderboard, which is visible only to logged-in Players.
+- **NFR-PRIV-1:** GDPR-compliant handling from Release 1, which stores real testers' data; the Public Release is open to EU residents. Data minimization: only the data listed in FR-23 AC1 is stored. Email is never shown to other Players. Only the Display Name appears on the Leaderboard, which is visible only to logged-in Players.
 - **NFR-PRIV-2:** Retention: Run records and rejected-submission logs are kept 90 days. IP addresses used for rate limits are kept only for the rate-limit window (at most 24 hours). Age and Terms acceptance records and moderation flags live as long as the Account. Admin audit entries are kept 24 months, with the Player pseudonymised after Account deletion. Account data is kept until the Account is deleted or has been inactive for 24 months, whichever comes first. [ASSUMPTION.]
 - **NFR-PRIV-3:** Product analytics (§10) use first-party events only, sent from the game to the product's own servers, with no third-party analytics SDKs or trackers. [ASSUMPTION — legal to confirm the legal basis, OQ-15.]
 
@@ -424,7 +428,7 @@ Public entry points are protected against bots and mass sign-ups.
 ### 5.5 Reliability
 
 - **NFR-REL-1:** Checkpoint, Banked Score and Best Score writes are durable. A browser crash or network loss after a Boss defeat or at Run end must not lose a saved Checkpoint. A failed final submission is retried as FR-12 says. [ASSUMPTION.]
-- **NFR-REL-2:** Target availability is 99.5% monthly for the login, Leaderboard and save APIs. [ASSUMPTION.]
+- **NFR-REL-2:** From the Public Release, target availability is 99.5% monthly for the login, Leaderboard and save APIs. [ASSUMPTION.]
 
 ### 5.6 Accessibility & Comfort
 
@@ -433,9 +437,9 @@ Public entry points are protected against bots and mass sign-ups.
 
 ### 5.7 Legal & Content
 
-- **NFR-LEG-1:** All characters, art, music and SFX are original to this project. No third-party IP and no copied sprites, sounds or names from existing games. Assets are AI-assisted with a licensing review (D-13). Each asset has a provenance record: generating tool and model, prompt or source, the tool's license and commercial-use terms, any human edits, and the reviewer's approval. No asset ships without an approved record.
+- **NFR-LEG-1:** All characters, art, music and SFX are original to this project. No third-party IP and no copied sprites, sounds or names from existing games. Assets are AI-assisted with a licensing review (D-13). Each asset has a provenance record: generating tool and model, prompt or source, the tool's license and commercial-use terms, any human edits, and the reviewer's approval. Every asset in Release 1 has a record. From the Public Release, no asset ships without an approved record (D-26).
 - **NFR-LEG-2:** Holiday themes stay light-hearted and non-offensive (for example, "devils" and "bonfires" are cartoon-style), suitable for a general audience of 16+.
-- **NFR-LEG-3 (before Release 1):** Legal confirms that AI-assisted assets meet "original to this project" for a public release. A cultural-sensitivity review covers all three Skins, in particular the Defender of the Fatherland Day mode and its red-star imagery for an international audience (D-23).
+- **NFR-LEG-3 (before the Public Release):** Legal confirms that AI-assisted assets meet "original to this project" for a public release. A cultural-sensitivity review covers all three Skins, in particular the Defender of the Fatherland Day mode and its red-star imagery for an international audience (D-23).
 
 ### 5.8 Maintainability & Evolution
 
@@ -457,7 +461,7 @@ Public entry points are protected against bots and mass sign-ups.
 
 ## 7. Platform
 
-Desktop web browser only (FF-1), keyboard input, publicly reachable on the internet from Release 1 (D-14). [ASSUMPTION: online-only.] Accounts, Checkpoints, Banked Scores and scores live on the server. There is no offline play.
+Desktop web browser only (FF-1), keyboard input. Release 1 runs locally on one machine, with no internet hosting (D-24). That machine needs internet access only for Google sign-in (FR-3). The Public Release is hosted on the internet. [ASSUMPTION: online-only; the game needs its server.] In Release 1, verification and password-reset emails (FR-1, FR-4) arrive in a test inbox on the demo machine, not in Players' own mailboxes. Everyone at the demo machine can open that inbox, so anyone present can verify an address or reset any email Account's password. This risk is accepted for Release 1 (D-30). Accounts, Checkpoints, Banked Scores and scores live on the server. There is no offline play.
 
 ## 8. Non-Goals (Explicit)
 
@@ -470,18 +474,29 @@ Desktop web browser only (FF-1), keyboard input, publicly reachable on the inter
 
 ## 9. MVP Scope
 
-### 9.1 In Scope — Release 1 (public)
+### 9.1 In Scope — Release 1 (local MVP)
 
-- **Accounts:** email registration with verification, Google login as a trusted provider, password reset, logout, persistent session, age and Terms acceptance (FR-1…FR-5, FR-23).
+- **Accounts:** email registration with verification, Google login as a trusted provider, password reset, logout, session that ends when the browser closes (D-29), shared-machine protections (FR-2), age and Terms acceptance (FR-1…FR-5, FR-23).
 - **Content:** all three Holiday Modes with complete Skins for **Levels 1–30**: per mode, 27 standard Levels and 3 Bosses; 81 standard Levels and 9 Bosses in total (FR-6, FR-7, FR-13…FR-15).
 - **Gameplay:** core gameplay, Lives, scoring, Power-ups, Bonus Targets, and Checkpoint resume with Banked Score (FR-8…FR-12, FR-16…FR-19).
 - **Leaderboard:** Overall and per-mode filters, top 100, and own position (FR-20…FR-22).
-- **Privacy, legal and fair play:** Privacy Notice, Terms, Account deletion, manual data export, server-side Run validation, moderation and abuse controls (FR-23…FR-26).
-- **Release gates:** legal review (Privacy Notice, Terms, cookie and analytics basis), AI-asset originality confirmation, and the cultural-sensitivity review (NFR-LEG-3).
+- **Privacy and fair play:** Privacy Notice and Terms (draft texts), age confirmation, Account deletion, manual data export, server-side Run validation, moderation, rate limits and the profanity filter (FR-23…FR-26). No bot check (D-28).
+- **Platform:** local-only, on one machine (D-24).
+
+**Release 1 goal and exit criteria** [ASSUMPTION: drafted 2026-12-18 for product owner review]
+
+- **Goal:** prove the full game loop, the progress model and the Leaderboard with real players before investing in hosting, and collect feedback on difficulty and fun.
+- **Exit criteria** (all must hold before the Public Release starts):
+  - every FR applicable to Release 1 passes QA on the demo machine, with no open critical or high bugs;
+  - at least 15 colleagues complete at least one Run, and every Holiday Mode has Runs from at least 5 Players;
+  - at least one Player defeats the Level 10 Boss in each Holiday Mode;
+  - the product owner signs off every mode's Skin (D-22);
+  - the feedback collected at the demo is reviewed and its changes are planned.
 
 ### 9.2 Out of Scope for Release 1
 
 - Everything in §8 Non-Goals (permanent).
+- Everything that moves to the Public Release (D-24): internet hosting, the bot check (FR-26), the availability target (NFR-REL-2), the success-metric targets (§10), and the launch gates: legal review of the Privacy Notice, Terms and the cookie and analytics basis, AI-asset originality confirmation and the cultural-sensitivity review (NFR-LEG-3).
 - No monetization, such as ads, purchases or premium Skins. Possible in the future (D-12, NFR-EVO-2).
 - No social providers other than Google (D-1).
 - No localization beyond English (D-15).
@@ -492,9 +507,10 @@ Desktop web browser only (FF-1), keyboard input, publicly reachable on the inter
 
 ### 9.3 Release Phases (roadmap)
 
-- **Release 1 (public):** see §9.1.
+- **Release 1 (local MVP):** see §9.1.
+- **Public Release:** hosts the game on the internet and adds what §9.2 moves to it. It starts with an empty database: no Release 1 Account, score or acceptance is carried over (D-31). Its gates are the Release 1 exit criteria (§9.1), OQ-15b and OQ-16.
 - **Later Release Phases:** add further Levels in contiguous blocks until Level 100, each a content and data release (NFR-MNT-1). Block size and cadence are to be decided (OQ-13).
-- **Later hardening, reviewed after Release 1 based on usage:**
+- **Later hardening, reviewed after the Public Release based on usage:**
   - server-authoritative anti-cheat for top-100 scores;
   - self-service data export;
   - more social providers;
@@ -502,7 +518,7 @@ Desktop web browser only (FF-1), keyboard input, publicly reachable on the inter
 
 ## 10. Success Metrics
 
-*Release 1 targets. [ASSUMPTION: target values are first estimates, to be recalibrated after launch.] They are measured from first-party events (NFR-PRIV-3).*
+*Public Release targets (D-27). Release 1 records the same first-party events (NFR-PRIV-3), but no targets apply to it. [ASSUMPTION: target values are first estimates, to be recalibrated after the Public Release.]*
 
 **Primary**
 - **SM-1: Return rate.** At least 40% of Players who complete a Run play again on another day within 14 days. Validates FR-16, FR-13.
@@ -539,7 +555,7 @@ Desktop web browser only (FF-1), keyboard input, publicly reachable on the inter
 | D-11 | Leaderboard shows the top 100 rows, with the Player's own position pinned at the bottom when outside them. | 2026-12-15 | OQ-7 |
 | D-12 | No monetization in the first release. It is possible in the future. | 2026-12-15 | OQ-9 |
 | D-13 | Art and audio are AI-assisted, with a licensing review. | 2026-12-15 | OQ-11 |
-| D-14 | *(revised 2026-12-15)* Release 1 is public on the internet. This supersedes "internal first". | 2026-12-15 | OQ-12, OQ-14 |
+| D-14 | *(revised 2026-12-15; superseded by D-24 on 2026-12-18)* Release 1 is public on the internet. This supersedes "internal first". | 2026-12-15 | OQ-12, OQ-14 |
 | D-15 | UI is English only in Release 1. | 2026-12-15 | OQ-10 |
 | D-16 | Privacy baseline: GDPR-compliant, self-service Account deletion, manual data export, no third-party trackers (FR-23, NFR-PRIV-1…3). | 2026-12-15 | OQ-5 |
 | D-17 | Anti-cheat baseline: server-issued Run IDs, plausibility checks on every submission including Boss-defeat events, rate limits, Admin moderation (FR-24, FR-25). Server-authoritative validation is deferred. | 2026-12-15 | OQ-8 |
@@ -548,20 +564,33 @@ Desktop web browser only (FF-1), keyboard input, publicly reachable on the inter
 | D-20 | Each mode's first Weapon is the base shot. The second is the spread-shot Power-up's look, with no extra controls. | 2026-12-15 | Review: two weapons |
 | D-21 | Boss Levels have no Bonus Targets and keep Cover Shields. | 2026-12-15 | Review: Boss Level rules |
 | D-22 | The product owner signs off each mode's look-and-feel, with the direction defined in the UX stage. | 2026-12-15 | Review: festive feel |
-| D-23 | Because Release 1 is public, it includes: GDPR and legal (Privacy Notice, Terms, 16+ age, data export), abuse controls (bot check, rate limits, Display Name moderation), email verification, and the AI-asset originality and cultural-sensitivity reviews. | 2026-12-15 | Public launch |
+| D-23 | *(partly superseded by D-24…D-28 on 2026-12-18: the public-launch items move to the Public Release)* Because Release 1 is public, it includes: GDPR and legal (Privacy Notice, Terms, 16+ age, data export), abuse controls (bot check, rate limits, Display Name moderation), email verification, and the AI-asset originality and cultural-sensitivity reviews. | 2026-12-15 | Public launch |
+| D-24 | Release 1 is a local-only MVP on one machine, with no internet hosting. A later Public Release brings back internet hosting, the bot check, availability targets and the legal and asset-review launch gates. | 2026-12-18 | Initiative architecture (ADR3) |
+| D-25 | Release 1 is played by the project team, QA, stakeholders and Vention colleagues on the demo machine. Their scores fill the Leaderboard. | 2026-12-18 | Release 1 audience |
+| D-26 | Release 1 keeps the privacy features (16+ confirmation, Terms and Privacy acceptance, Account deletion, manual data requests) and asset provenance records. The legal review of texts, AI-originality confirmation and cultural-sensitivity review move to the Public Release. | 2026-12-18 | OQ-15, OQ-16 timing |
+| D-27 | Success-metric targets apply from the Public Release. Release 1 records first-party events with no targets. | 2026-12-18 | §10 |
+| D-28 | No bot check in Release 1. Rate limits and the profanity filter stay. | 2026-12-18 | Initiative architecture (ADR9) |
+| D-29 | In Release 1 the session ends when the browser closes, because Players share the demo machine. The 30-day persistent session applies from the Public Release. Release 1 adds an idle timeout, Log out on end screens, Google's account picker and no saved passwords (FR-2, FR-3). | 2026-12-18 | Shared demo machine |
+| D-30 | In Release 1, email verification and password reset prove only access to the shared test inbox on the demo machine. The Account-takeover risk this opens is accepted for Release 1. | 2026-12-18 | Review: shared test inbox |
+| D-31 | The Public Release starts with an empty database. Release 1 data is not migrated and is deleted when the MVP ends. | 2026-12-18 | Review: Release 1 data |
 
 ### 11.2 Open Questions
 
 - **OQ-13 (Release Phases):** What is the block size and cadence of the Release Phases after Release 1 (for example +10 Levels per phase, or +35 twice)? This drives Epic planning for content. *Not blocking for Release 1.*
-- **OQ-15 (Admin and legal):** Who acts as Admin for moderation and data requests? Who is the legal/DPO contact for the Privacy Notice, Terms and the analytics and cookie basis? *Blocks the Release 1 launch, not decomposition.*
-- **OQ-16 (asset review):** Who performs the AI-asset licensing and cultural-sensitivity reviews (NFR-LEG-1, NFR-LEG-3), and which AI tools are approved for commercial-use assets? *Blocks the Release 1 launch, not decomposition.*
+- **OQ-15 (Admin and legal):**
+  - **OQ-15a (Admin):** Who acts as Admin for moderation, Account deletion and data requests? *Blocks Release 1, not decomposition.*
+  - **OQ-15b (legal):** Who is the legal/DPO contact for the Privacy Notice, Terms and the analytics and cookie basis? *Blocks the Public Release, not Release 1 or decomposition.*
+- **OQ-16 (asset review):** Who performs the AI-asset licensing and cultural-sensitivity reviews (NFR-LEG-1, NFR-LEG-3), and which AI tools are approved for commercial-use assets? *Blocks the Public Release, not Release 1 or decomposition.*
+- **OQ-17 (Google OAuth client):** Who creates and owns the Google Cloud project and the OAuth client that Google sign-in (FR-3) needs in Release 1? *Blocks Google sign-in in Release 1, not decomposition.*
 
 *Resolved, with the decision in the "Resolves" column of §11.1:* OQ-1 seasonality of modes · OQ-2 score on a resumed Run · OQ-3 email verification · OQ-4 Google linking to email Accounts · OQ-5 privacy regime and data rights · OQ-6 content after Level 100 · OQ-7 Leaderboard size · OQ-8 anti-cheat depth · OQ-9 monetization · OQ-10 UI languages · OQ-11 who produces art and audio · OQ-12 audience and hosting · OQ-14 how to restrict an internal release.
 
 ### 11.3 Assumptions Index
 
 - §4.1 FR-1: registration reveals that an email is already registered (accepted risk); Display Name 3–20 characters; 24 h verification link.
-- §4.1 FR-2: 5 failed attempts then a 15-minute throttle; 30-day session.
+- §4.1 FR-2: 5 failed attempts then a 15-minute throttle; 30-day session from the Public Release; 10-minute idle timeout in Release 1.
+- §4.8 FR-26: no per-IP limits in Release 1; limit values set in architecture.
+- §9.1: Release 1 goal and exit criteria (draft for product owner review).
 - §4.1 FR-4: 60-minute single-use reset link.
 - §4.2 table: Valentine's spread-shot weapon is a "heart volley".
 - §4.2 FR-7: minimum Release 1 content inventory per mode.
@@ -577,7 +606,7 @@ Desktop web browser only (FF-1), keyboard input, publicly reachable on the inter
 - §4.7 FR-23: self-declared age 16+; 30-day erasure and export windows; no cookie banner needed (legal to confirm).
 - §4.8 FR-24: 24 h Run ID expiry; Run-start rate limit.
 - §4.8 FR-25: minimal internal admin tool.
-- §4.8 FR-26: bot-check provider chosen in architecture.
+- §4.8 FR-26: bot-check provider chosen in architecture for the Public Release.
 - §5 NFR-PERF-1…4: reference device and performance targets.
 - §5 NFR-SEC-2: password policy.
 - §5 NFR-PRIV-2: retention periods for Run records, logs, IP addresses, audit entries and Account data.
@@ -587,5 +616,5 @@ Desktop web browser only (FF-1), keyboard input, publicly reachable on the inter
 - §5 NFR-REL-2: 99.5% availability.
 - §5 NFR-A11Y-1: no color-blind palette.
 - §5 NFR-MNT-2: new modes added by data and Skin only.
-- §7: online-only.
+- §7: online-only; the game needs its server.
 - §10: success-metric target values.
