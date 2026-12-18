@@ -2,11 +2,12 @@
 title: Vention Holiday Invaders — Experience
 status: final
 created: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-18
 tracker_id: "FF-1"
 form_factor: desktop-web
 sources:
   - ../prd-FF-1/prd.md
+  - ../architecture/initiative-architecture.md
   - "FF-1 (tracker; its scope has no separate acceptance criteria and was reconciled into the PRD FRs and written back on 2026-12-15)"
 ---
 
@@ -16,6 +17,7 @@ Behavior spec for Release 1 (Levels 1–30 per Holiday Mode). Terms in capitals 
 
 ## Foundation
 
+- **Release scope:** Release 1 is a local-only MVP on one demo machine that Players take turns at (PRD D-24, D-25). In Release 1: there is no bot check; the session ends when the browser closes or after 10 minutes without input outside a Run; every end screen offers Log out; "Continue with Google" always shows Google's account picker; and verification and reset emails arrive in a shared test inbox on the demo machine (PRD D-28…D-30). The Public Release adds the bot check and the 30-day session. Rules marked *Public Release* below don't apply to Release 1.
 - **Form factor:** desktop web browser only, online-only. Minimum viewport 1280×720; the playfield scales and keeps its aspect ratio. Mobile, tablet and touch are not supported (§ Responsive & Platform).
 - **Input:** keyboard only in gameplay and fully keyboard-operable menus. Mouse works in menus and forms as a convenience; it never acts in gameplay.
 - **UI system:** none named. Component behavior is specified natively in this file.
@@ -33,11 +35,11 @@ Behavior spec for Release 1 (Levels 1–30 per Holiday Mode). Terms in capitals 
 | 2 | Onboarding step | 16+ confirmation, Terms of Use + Privacy Notice acceptance (links open in a new tab), Display Name, "Log out" | First Google login (FR-3); any later login while onboarding is incomplete. Email registration collects the same items in its form |
 | 3 | Mode Select (home) | Header: Display Name, Overall Score, Overall rank, mute; verify-email banner (unverified); unsupported-browser banner when applicable; three Holiday Mode tiles; links to Leaderboard and Account menu | Login, onboarding, registration, end screens, Leaderboard back, Esc from Mode-entry chooser |
 | 4 | Game screen | Playfield + HUD; Pause overlay; "How to play" overlay (first Run of each mode per browser session); Level interstitials | Mode-entry chooser → Skin loading |
-| 5 | End screens | Game Over / "More levels coming soon" / "Mode complete": summary + Retry, Mode Select, Leaderboard | Run end state |
+| 5 | End screens | Game Over / "More levels coming soon" / "Mode complete": summary + Retry, Mode Select, Leaderboard; Log out (Release 1) | Run end state |
 | 6 | Leaderboard | Filter tabs (Overall + 3 modes), top 100, own row highlighted or pinned | Mode Select; end screen (mode preselected) |
 | 7 | Admin tool | Player search, Player detail, moderation actions, rejected-submission log, audit log | Separate internal URL, Admin role only (NFR-SEC-5) |
-| 8 | Registration form | Email, password, Display Name, 16+ confirmation, Terms/Privacy acceptance (links open in a new tab), bot check | Login page "Register" |
-| 9 | Forgot password | Email + bot check; uniform confirmation | Login page "Forgot password?"; throttle message; Link expired (reset link) |
+| 8 | Registration form | Email, password, Display Name, 16+ confirmation, Terms/Privacy acceptance (links open in a new tab); bot check (*Public Release*) | Login page "Register" |
+| 9 | Forgot password | Email; bot check (*Public Release*); uniform confirmation | Login page "Forgot password?"; throttle message; Link expired (reset link) |
 | 10 | Set new password | New password field (policy hint, show/hide) | Reset email link |
 | 11 | Link expired | "link expired" + next step by link type: reset link → "Send a new link"; verification link → "Log in to resend" (logged out) or Mode Select banner resend (logged in) | Used/expired reset or verification link |
 | 12 | Email verification landing | Verification result, then routing | Verification email link |
@@ -246,7 +248,9 @@ This table is the single inventory of user-facing strings (NFR-EVO-3). Every ful
 | Resend sent / cooldown | "Email sent." / "You can resend in 60s." |
 | Resend rate-limited | "Too many requests. Try again later." |
 | Verification success | "Email verified — you're on the Leaderboard." (has a score above 0) · "Email verified — play a mode to join the Leaderboard." (no score above 0) · "Email verified." (hidden by moderation) |
-| Bot check failed | "Please complete the check and try again." |
+| Bot check failed (*Public Release*) | "Please complete the check and try again." |
+| Idle logout (Release 1) | "You were logged out after 10 minutes without activity." |
+| Email sent (Release 1) | "Email sent to the test inbox on this computer." |
 | Password hint | "At least 8 characters. Avoid common passwords." |
 | Display Name taken / rule | "That name is taken." / "Use 3–20 characters." / "Please choose a different name." (profanity) |
 | Unsupported browser | "This browser isn't fully supported. For the best experience use the latest Chrome, Edge, Firefox or Safari." |
@@ -272,7 +276,7 @@ This table is the single inventory of user-facing strings (NFR-EVO-3). Every ful
 | Pickups | "+1 Life" · "Lives full" · "Rapid fire" · "Spread shot" · "Shield" |
 | Game Over causes | "Out of Lives" · "The invaders landed" · "You quit" |
 | End titles | "Game Over" · "More levels coming soon" · "Mode complete" |
-| End screen buttons | "Retry" · "Mode Select" · "Leaderboard" |
+| End screen buttons | "Retry" · "Mode Select" · "Leaderboard" · "Log out" (Release 1) |
 | New Best | "New Best!" |
 | Saving / retrying | "Saving score…" / "Couldn't save yet — keep this tab open, retrying." |
 | Save-state labels | "Saved" · "Lost" |
@@ -316,10 +320,10 @@ Behavioral only; looks live in `DESIGN.md`.
 | Toast | Game screen, Mode Select, Admin | Non-blocking, auto-hides ~3 s, announced politely. Used for "Checkpoint saved: Level N", "Banked Score raised: X pts", "Email sent.", Admin "Saved". Never takes focus. Persisting states use the HUD notice or the Banner, not a toast. |
 | Banner | Login page, Mode Select | Verify-email banner (Mode Select): persistent, non-dismissible, with "Resend email" (60 s cooldown shown as countdown). Removed on next load after verification. Unsupported-browser banner (Login page and Mode Select): non-blocking, dismissible for the rest of the browser session, never blocks login or play. |
 | Legal links | Login page, Registration form, Onboarding step, Account menu | "Privacy Notice" and "Terms of Use" open surface 17 (a public route) in a new tab; the current form keeps its input. |
-| Forms | Login, Registration, Onboarding, Forgot/Set password, Forced rename, Admin reason | Labels above fields. Validate on blur and on submit; inline field errors; Display Name availability checked on blur. Submit stays enabled; on submit errors, focus moves to the first invalid field. Exception: destructive confirm dialogs (Delete account, Admin actions) keep their confirm disabled until the required input is valid. Password: show/hide toggle + policy hint. Bot check: runs invisibly (managed) on submit; falls back to an interactive challenge when needed. Submit shows a busy state and blocks double-submit. |
+| Forms | Login, Registration, Onboarding, Forgot/Set password, Forced rename, Admin reason | Labels above fields. Validate on blur and on submit; inline field errors; Display Name availability checked on blur. Submit stays enabled; on submit errors, focus moves to the first invalid field. Exception: destructive confirm dialogs (Delete account, Admin actions) keep their confirm disabled until the required input is valid. Password: show/hide toggle + policy hint. Bot check (*Public Release*): runs invisibly (managed) on submit; falls back to an interactive challenge when needed. Submit shows a busy state and blocks double-submit. |
 | Tabs (filter) | Leaderboard | Overall, Christmas / New Year, Saint Valentine's Day, Defender of the Fatherland Day. Arrow keys move and select (automatic activation); each selection loads the view. Remembers the last tab for the browser session only. |
 | Leaderboard table | Leaderboard | Columns per § Data. Own row highlighted in place or pinned below, separated. Manual refresh control; refreshes on open and on tab change. No paging, no search. |
-| End screen | after a Run | Title, cause, summary, save state, "New Best!" flag, rank. Actions: Retry (initial focus), Mode Select, Leaderboard (preselects this mode). Retry = Continue when Continue is available, otherwise Start from Level 1; it shows a busy state while requesting a Run ID. Actions stay usable while saving. Save, background-retry and Retry error states: § State Patterns (End screen). |
+| End screen | after a Run | Title, cause, summary, save state, "New Best!" flag, rank. Actions: Retry (initial focus), Mode Select, Leaderboard (preselects this mode), and in Release 1 Log out. Retry = Continue when Continue is available, otherwise Start from Level 1; it shows a busy state while requesting a Run ID. Actions stay usable while saving. Save, background-retry and Retry error states: § State Patterns (End screen). |
 | Account menu | Mode Select header | Display Name, "Request a copy of your data" contact, Privacy Notice and Terms of Use links, Log out, Delete account. Esc closes. Delete account replaces the menu with the confirmation. |
 | Delete-account confirmation | Modal | Player types their Display Name or "DELETE"; Delete enables when the input equals either value, case-insensitive, with leading and trailing spaces ignored. Cancel default. On success → Login page with "Your account has been deleted."; the Account's other open sessions go to the Login page. |
 | Forced rename modal | Any Player screen | Blocking, no close, no Esc. Shown while the Display Name is a placeholder. Same Display Name rules. On save, the new name replaces the placeholder everywhere and the Player continues to the requested screen or Run. |
@@ -331,9 +335,9 @@ Behavioral only; looks live in `DESIGN.md`.
 |---|---|---|---|---|
 | Login page | Interactive ≤3 s | — | Generic login error; throttled message; Google cancel/unverified messages | Busy on submit; unsupported-browser banner |
 | Google login, existing email | — | — | — | **Takeover:** a Google login whose email matches an existing Account links Google to that Account automatically — no onboarding, progress kept; the Account's password is removed and its other sessions end (they go to the Login page) |
-| Registration | Busy on submit | — | Field errors; duplicate email; bot-check failed; rate-limited "Too many requests. Try again later." | Success → Mode Select logged in |
+| Registration | Busy on submit | — | Field errors; duplicate email; bot-check failed (*Public Release*); rate-limited "Too many requests. Try again later." | Success → Mode Select logged in |
 | Onboarding step | Busy on submit | — | Field errors | Success → Mode Select. "Log out" → Login page. Incomplete onboarding (tab closed, logged out, or the Player can't confirm 16+) → the Account stays and the step is shown again at the next login; no Mode Select until done |
-| Forgot password | Busy | — | Bot-check failed; rate-limited | Uniform confirmation always |
+| Forgot password | Busy | — | Bot-check failed (*Public Release*); rate-limited | Uniform confirmation always |
 | Set new password | Busy | — | Policy errors | Reset link valid 60 min, single use; used/expired → Link expired. Success → logged in, Verified, other sessions ended |
 | Email verification landing | Brief spinner | — | Used/expired → Link expired | Verification link valid 24 h, single use. Success → Mode Select (logged in) or Login page, with the matching verification-success message |
 | Link expired | — | — | — | Reset link → "Send a new link" → Forgot password with the email prefilled. Verification link: logged in → Mode Select, resend from the banner; logged out → "Log in to resend" → Login page → Mode Select with the banner |
@@ -348,7 +352,7 @@ Behavioral only; looks live in `DESIGN.md`.
 | Account menu / delete | Busy on delete | — | "Couldn't delete your account — try again." | Completed → Login page |
 | Forced rename | Busy | — | Field errors | Locked: no other screen until saved; Display Name shows the placeholder until then |
 | Admin tool | Skeleton | "No Players match" · "No rejected submissions" · "No actions yet" | "Couldn't save — try again."; action not applied | Reason missing → Confirm disabled. No session at the Admin URL → Admin sign-in (per architecture); Player session at the Admin URL → generic "Not found". Admin functions are never revealed |
-| Any authenticated screen | — | — | Session ended (Logout elsewhere, Google sign-in taking over an email Account, password reset, Account deletion in another session) → Login page, then back to the requested screen after login. Exception, Game screen: the Run continues; the session is checked at the next Boss-defeat save or the final submission (see Boss defeat and End screen) | — |
+| Any authenticated screen | — | — | Release 1: browser closed → the next visit starts at the Login page; 10 minutes without input outside a Run → Login page with "You were logged out after 10 minutes without activity." (a Run in progress, including Pause, keeps the session alive). Session ended (Logout elsewhere, Google sign-in taking over an email Account, password reset, Account deletion in another session) → Login page, then back to the requested screen after login. Exception, Game screen: the Run continues; the session is checked at the next Boss-defeat save or the final submission (see Boss defeat and End screen) | — |
 
 ## Interaction Primitives
 
@@ -401,10 +405,10 @@ Behavioral only; looks live in `DESIGN.md`.
 
 ## Key Flows
 
-### Flow 1 — UJ-1. Olga signs up with Google and starts her first Christmas Run (developer at Vention, December, Chrome on her laptop)
+### Flow 1 — UJ-1. Olga signs up with Google and starts her first Christmas Run (developer at Vention, December team demo, Chrome on the demo machine)
 
-1. Olga opens the link from team chat; the Login page is interactive within 3 s.
-2. She activates "Continue with Google" and picks her account.
+1. At the demo machine Olga opens the game; the Login page is interactive within 3 s.
+2. She activates "Continue with Google"; Google always shows its account picker, and she picks her own account (not the previous Player's).
 3. New Account → Onboarding step: she confirms 16+, accepts Terms of Use and Privacy Notice (links open in a new tab), types a Display Name (availability checked on blur), submits.
 4. Mode Select: three "Not played yet" tiles; header shows Overall 0 and "Play to get ranked".
 5. She activates Christmas / New Year; the chooser offers only "Start from Level 1"; she starts.
@@ -423,21 +427,21 @@ Edges:
 ### Flow 2 — UJ-2. Pavel resets a forgotten password (registered with email two weeks ago)
 
 1. Login page → "Forgot password?".
-2. He enters his email; the bot check runs on submit.
+2. He enters his email and submits (*Public Release*: the bot check runs on submit).
 3. Uniform confirmation: "If an account exists for this email, we've sent a reset link."
-4. He opens the email link (validity per § State Patterns, Set new password) → Set new password.
+4. He opens the email link in the test inbox on the demo machine (Release 1) or in his own mailbox (*Public Release*) (validity per § State Patterns, Set new password) → Set new password.
 5. He types a new password (show/hide, policy hint, inline errors).
 6. **Climax:** he submits and lands on Mode Select, logged in, with his tiles intact.
 7. His Account is now Verified; his other sessions end.
 
 Edges:
 - Link used or expired → Link expired: "This link has expired or was already used." → "Send a new link" → Forgot password with his email prefilled.
-- Bot check fails → "Please complete the check and try again."
+- Bot check fails (*Public Release*) → "Please complete the check and try again."
 - Too many requests → "Too many requests. Try again later."
 
-### Flow 3 — UJ-3. Olga returns, keeps her score and beats the Level 20 boss (persistent session)
+### Flow 3 — UJ-3. Olga returns, keeps her score and beats the Level 20 boss
 
-1. Olga opens the game; her session is still valid → Mode Select.
+1. Olga logs in again at the demo machine → Mode Select (*Public Release*: her session is still valid, so she goes straight to Mode Select).
 2. Christmas / New Year tile: Checkpoint Level 11, Banked 18,400, Best at or above 18,400.
 3. She activates the tile; chooser initial focus is "Continue from Level 11 — 18,400 pts".
 4. The Run starts at Level 11 with 3 Lives and Run Score 18,400; the Skin is already cached this browser session or loads with the indicator.
@@ -470,10 +474,10 @@ Edges: load error → "Couldn't load the Leaderboard." + Retry; no score in a mo
 ### Flow 5 — Dmitry registers with email after declining Google consent (new visitor, laptop browser)
 
 1. Dmitry cancels the Google consent screen; on the Login page he activates "Register".
-2. Registration form: email, password, Display Name, 16+ confirmation, Terms/Privacy acceptance (links open in a new tab), bot check on submit.
+2. Registration form: email, password, Display Name, 16+ confirmation, Terms/Privacy acceptance (links open in a new tab); *Public Release*: bot check on submit.
 3. Errors inline (duplicate email message per Voice and Tone; Display Name rules; password policy).
 4. **Climax:** success → logged in → Mode Select with the verify banner.
-5. Verification email (validity per § State Patterns, Email verification landing). Link → "Email verified — you're on the Leaderboard." (or "Email verified — play a mode to join the Leaderboard." if he has no score above 0 yet) → Mode Select (logged in) or Login page. Existing Best Scores now appear on the Leaderboard.
+5. Verification email, in the test inbox on the demo machine in Release 1 (validity per § State Patterns, Email verification landing). Link → "Email verified — you're on the Leaderboard." (or "Email verified — play a mode to join the Leaderboard." if he has no score above 0 yet) → Mode Select (logged in) or Login page. Existing Best Scores now appear on the Leaderboard.
 
 Edges: expired link → Link expired; logged in → resend from the banner (60 s cooldown, rate-limited); logged out → "Log in to resend" → Login page → Mode Select banner. Same email later used with Google → takeover (§ State Patterns, Google login, existing email).
 
@@ -509,9 +513,9 @@ Edge: failure → "Couldn't delete your account — try again." inline, nothing 
 
 ## Open Questions
 
-- Admin sign-in and provisioning are decided in architecture (NFR-SEC-5); this file covers the Admin tool only after sign-in, plus the access-denied rule.
-- Data-copy contact address shown in the Account menu and Privacy Notice depends on OQ-15 (who acts as Admin / DPO).
-- Final Privacy Notice and Terms text depends on legal review (OQ-15).
+- Admin sign-in: Release 1 uses an Admin account created by a script, with its own login separate from Player login (initiative architecture ADR5). This file covers the Admin tool only after sign-in, plus the access-denied rule.
+- Data-copy contact address shown in the Account menu and Privacy Notice depends on OQ-15a (who acts as Admin, a Release 1 blocker) and OQ-15b (DPO).
+- Final Privacy Notice and Terms text depends on legal review (OQ-15b), before the Public Release. Release 1 shows draft texts that say all Release 1 data is deleted when the MVP ends (PRD D-31).
 - Mid-Run session expiry: re-login in an overlay without leaving the end screen is preferred; whether it is possible depends on the auth architecture. Until then the fallback (warn, then leave the page and lose the unsaved score) applies.
 - Incomplete onboarding: an Account created by Google login that never finishes onboarding (for example, an under-16 visitor) is kept under NFR-PRIV-2; whether it should be purged sooner is a PRD decision (FR-3, FR-23, NFR-PRIV-2).
 - Hidden Player's own row: FR-20 excludes hidden Players from the Leaderboard, so a hidden Player sees no own row; FR-21 says the logged-in Player always sees their own standing. The PRD owner is to confirm that FR-20 wins (a PRD clarification, not a UX change).
@@ -527,7 +531,7 @@ NFR rows quote the first sentence of each PRD NFR in full.
 | UJ-3. Olga returns, keeps her score and beats the Level 20 boss. | § Key Flows, Flow 3 | |
 | UJ-4. Marina checks where she stands. | § Key Flows, Flow 4 | |
 | FR-1: Email registration and verification | § Key Flows, Flow 5; § Component Patterns (Forms, Banner) | |
-| FR-2: Email login and logout | § Voice and Tone; § State Patterns; § Component Patterns (Account menu) | |
+| FR-2: Email login and logout | § Voice and Tone; § State Patterns (Any authenticated screen); § Component Patterns (Account menu, End screen); § Foundation (Release scope) | |
 | FR-3: Google social login (trusted provider) | § Key Flows, Flow 1; § State Patterns (Onboarding step) | |
 | FR-4: Password reset | § Key Flows, Flow 2 | |
 | FR-5: Access control | § Information Architecture; § State Patterns (Any authenticated screen) | |
@@ -551,30 +555,36 @@ NFR rows quote the first sentence of each PRD NFR in full.
 | FR-23: Privacy, Terms, age and data rights | § Information Architecture (surface 17); § Component Patterns (Legal links, Account menu, Delete-account confirmation); § Foundation (Storage); § Key Flows, Flow 5, Flow 6 | partial: Privacy Notice and Terms content by legal (OQ-15) |
 | FR-24: Server-side Run validation | § State Patterns; § Voice and Tone | |
 | FR-25: Moderation | § Key Flows, Flow 7; § Data (Admin); § Component Patterns (Admin action with reason, Forced rename modal) | partial: Admin sign-in decided in architecture |
-| FR-26: Abuse controls | § Component Patterns (Forms); § State Patterns | |
+| FR-26: Abuse controls | § Component Patterns (Forms); § State Patterns | Bot check from the Public Release only |
 | NFR-PERF-1: Gameplay renders at a steady 60 FPS on a mid-range laptop (integrated graphics, 8 GB RAM) in a supported browser, including Boss Levels with heavy effects. | not UI | |
 | NFR-PERF-2: A key press is applied on the next rendered frame (Hero movement or shot), measured with an in-game input-to-frame timestamp log on the reference device. | § Interaction Primitives (Controls map) | partial: measurement is not UI |
 | NFR-PERF-3: First load to an interactive Login page takes no more than 3 s on a 20 Mbps connection. | § State Patterns (Login page "Interactive ≤3 s"); § Key Flows, Flow 1 step 1 | |
 | NFR-PERF-4: Leaderboard, Run-start, Boss-defeat, score-submit and Checkpoint-save API calls respond in no more than 500 ms (p95). | § State Patterns | partial: latency target is backend; UI covers loading and error states |
-| NFR-SEC-1: All traffic uses HTTPS. | not UI | |
+| NFR-SEC-1: All traffic over a network uses HTTPS. | not UI | |
 | NFR-SEC-2: Password policy: at least 8 characters, and checked against a common-password list. | § Component Patterns (Forms); § Voice and Tone | |
 | NFR-SEC-3: Login, registration, verification-email, password-reset and Run endpoints are rate-limited (FR-2, FR-24, FR-26). | § State Patterns; § Voice and Tone | |
 | NFR-SEC-4: Score, Banked Score and Checkpoint integrity is enforced server-side as in FR-24. | not UI | |
 | NFR-SEC-5: Admin functions (FR-25) require a separate Admin role, are not reachable from Player Accounts, and are audited. | § Information Architecture; § State Patterns (Admin tool); § Key Flows, Flow 7 | |
-| NFR-PRIV-1: GDPR-compliant handling, since Release 1 is public and open to EU residents. | § Data (Leaderboard row, Admin, Session preferences); § Foundation (Storage) | |
+| NFR-PRIV-1: GDPR-compliant handling from Release 1, which stores real testers' data; the Public Release is open to EU residents. | § Data (Leaderboard row, Admin, Session preferences); § Foundation (Storage) | |
 | NFR-PRIV-2: Retention: Run records and rejected-submission logs are kept 90 days. | § Data (Admin) | partial: only retention labels are UI |
 | NFR-PRIV-3: Product analytics (§10) use first-party events only, sent from the game to the product's own servers, with no third-party analytics SDKs or trackers. | not UI | |
 | NFR-COMP-1: Supported on the latest two major versions of Chrome, Edge and Firefox on Windows and macOS, and Safari on macOS. | § Responsive & Platform | partial: only the unsupported-browser banner is UI |
 | NFR-COMP-2: Minimum viewport 1280×720. | § Responsive & Platform | |
 | NFR-REL-1: Checkpoint, Banked Score and Best Score writes are durable. | § State Patterns | |
-| NFR-REL-2: Target availability is 99.5% monthly for the login, Leaderboard and save APIs. | not UI | |
+| NFR-REL-2: From the Public Release, target availability is 99.5% monthly for the login, Leaderboard and save APIs. | not UI | |
 | NFR-A11Y-1: Menus and the Login page are fully keyboard-operable and meet WCAG 2.1 AA contrast. | § Accessibility Floor | |
 | NFR-A11Y-2: No full-screen flashing faster than 3 times per second (photosensitivity guideline), including fireworks and laser effects. | § Accessibility Floor | |
 | NFR-LEG-1: All characters, art, music and SFX are original to this project. | not UI | |
 | NFR-LEG-2: Holiday themes stay light-hearted and non-offensive (for example, "devils" and "bonfires" are cartoon-style), suitable for a general audience of 16+. | § Voice and Tone | partial: visual tone in item-level DESIGN.md |
-| NFR-LEG-3 (before Release 1): Legal confirms that AI-assisted assets meet "original to this project" for a public release. | not UI | |
+| NFR-LEG-3 (before the Public Release): Legal confirms that AI-assisted assets meet "original to this project" for a public release. | not UI | |
 | NFR-MNT-1: Level, difficulty, scoring, Power-up and Boss parameters, and the set of Available Levels, are data-driven. | not UI | |
 | NFR-MNT-2: Adding a new Holiday Mode means supplying a new Skin and data set, with no change to core gameplay code. | not UI | |
 | NFR-EVO-1 (provider-ready): More social login providers can be added later without changing the Account model. | not UI | |
 | NFR-EVO-2 (monetization-ready): Release 1 has no monetization (D-12). | not UI | |
 | NFR-EVO-3 (localization-ready): UI is English only in Release 1 (D-15). | § Foundation; § Voice and Tone (Microcopy) | |
+
+## Change log
+
+| date | ticket | changed screens |
+|---|---|---|
+| 2026-12-18 | FF-1 | Release 1 becomes a local-only MVP on a shared demo machine (PRD D-24…D-31): Foundation (Release scope); Registration form and Forgot password (bot check from the Public Release only); End screens (Log out); Login page (Google account picker); Any authenticated screen (session ends on browser close, 10-minute idle logout); Key Flows 1, 2, 3 and 5; Open Questions; Requirement coverage. |
