@@ -1,0 +1,25 @@
+_bmad-archive/quick-flow/2026-12-24-email-signup-login/implementation-artifacts/spec-ff-10-email-signup-login.md
+  s_3880d094056c71::t_1c516fd6bbe4be 156-157
+_bmad-archive/quick-flow/2026-12-24-email-signup-login/planning-artifacts/ff-10-drift-resolutions.md
+  s_3880d094056c71::t_1c516fd6bbe4be 1-23
+_bmad-archive/quick-flow/2026-12-24-email-signup-login/ARCHIVE-MANIFEST.md
+  s_3880d094056c71::t_1c516fd6bbe4be 1-14
+_bmad-archive/quick-flow/2026-12-24-email-signup-login/planning-artifacts/design/DESIGN.md
+  s_3880d094056c71::t_1c516fd6bbe4be 62-63,86-91
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "62ba2a0cbeac088156223df58de23ec4049ffd6f",
+  "prompts": {},
+  "sessions": {
+    "s_3880d094056c71": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "84405eaa-926e-4f51-b529-45006aeda8de",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "Kiryl Hlazkou <kiryl.hlazkou@ventionteams.com>"
+    }
+  }
+}
