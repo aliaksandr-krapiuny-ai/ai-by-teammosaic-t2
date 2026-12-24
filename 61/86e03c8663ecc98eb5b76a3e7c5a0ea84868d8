@@ -1,0 +1,59 @@
+_bmad-output/epic/planning-artifacts/decomposition/userstory-ff-14-google-sign-in.md
+  s_a56e836cb13494::t_b1d52a27064d2e 1-58
+_bmad-output/epic/planning-artifacts/decomposition/userstory-ff-15-shared-machine-protections.md
+  s_a56e836cb13494::t_b1d52a27064d2e 1-55
+_bmad-output/epic/planning-artifacts/decomposition/userstory-ff-16-abuse-controls.md
+  s_a56e836cb13494::t_b1d52a27064d2e 1-56
+_bmad-output/epic/planning-artifacts/decomposition/validation-report.md
+  s_a56e836cb13494::t_57154d75b5d5ad 1-19,41-44,46-49,51-54,56-59,61-64,66-69,71-77
+  s_a56e836cb13494::t_b1d52a27064d2e 20-40,45,50,55,60,65,70
+_bmad-output/epic/planning-artifacts/decomposition/index.md
+  s_a56e836cb13494::t_b1d52a27064d2e 13-14,36,40-42,45,49-51,54,58-60,63,67-69,72,76-78,81,85-87,90,94-96,99,103-105,108,112-114,125,127,132,134,137,139,141,144,146,148,151,153,155,158,160,162,165,167,169,172,174,176,179,181,183,186,188,194-214,218-219,221-222,232
+  s_a56e836cb13494::t_72a0956c8df2ad 1-5,7-11,16-35,37-39,44,46-48,53,55-57,62,64-66,71,73-75,80,82-84,89,91-93,98,100-102,107,109-111,116-124,126,128-131,133,135-136,138,140,142-143,145,147,149-150,152,154,156-157,159,161,163-164,166,168,170-171,173,175,177-178,180,182,184-185,187,189-193,215-217,220
+  s_a56e836cb13494::t_5026f6b7bf6999 43
+  s_a56e836cb13494::t_57154d75b5d5ad 6,12,15,223-231
+  s_a56e836cb13494::t_0af3d1abc1d51a 52,61,70,79,88,97,106,115
+_bmad-output/epic/planning-artifacts/decomposition/userstory-ff-9-local-run-skeleton.md
+  s_a56e836cb13494::t_b1d52a27064d2e 1-58
+_bmad-output/epic/planning-artifacts/architecture/player-accounts-login-and-privacy-architecture.md
+  s_a56e836cb13494::t_fa100fd942ffe6 26-35
+  s_a56e836cb13494::t_d3e6b168e2570d 1-3,5-25,36-39,41-43,45-47,49-53,55-57,59-61,63-67,69-71,73-75,77-81,83-85,87-89,91-95,97-99,101-103,105-109,111-113,115-117,119-123,125-127,129-131,133-137,139-141,143-145,147-151,153-155,157-159
+  s_a56e836cb13494::t_a9e507350faa21 4
+  s_a56e836cb13494::t_74288196e88458 40,44,48,54,58,62,68,72,76,82,86,90,96,100,104,110,114,118,124,128,132,138,142,146,152,156,160
+_bmad-output/epic/planning-artifacts/decomposition/userstory-ff-17-account-deletion.md
+  s_a56e836cb13494::t_b1d52a27064d2e 1-56
+_bmad-output/epic/planning-artifacts/decomposition/userstory-ff-11-email-verification.md
+  s_a56e836cb13494::t_b1d52a27064d2e 1-55
+_bmad-output/epic/planning-artifacts/decomposition/userstory-ff-10-email-signup-and-login.md
+  s_a56e836cb13494::t_b1d52a27064d2e 1-60
+_bmad-output/epic/planning-artifacts/decomposition/userstory-ff-12-password-reset.md
+  s_a56e836cb13494::t_b1d52a27064d2e 1-56
+_bmad-output/epic/planning-artifacts/decomposition/userstory-ff-13-legal-pages-and-consent.md
+  s_a56e836cb13494::t_b1d52a27064d2e 1-56
+_bmad-output/epic/flow.json
+  s_0c292f8a44e396::t_fb2d824fb14b5e 1-13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "6186e03c8663ecc98eb5b76a3e7c5a0ea84868d8",
+  "prompts": {},
+  "sessions": {
+    "s_0c292f8a44e396": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4fb4d2b3-99df-4ad5-9690-8df9f9f5d74c",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "Kiryl Hlazkou <kiryl.hlazkou@ventionteams.com>"
+    },
+    "s_a56e836cb13494": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "09ce4122-d2bb-45ed-a3b4-2cdbf3197515",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "Kiryl Hlazkou <kiryl.hlazkou@ventionteams.com>"
+    }
+  }
+}
