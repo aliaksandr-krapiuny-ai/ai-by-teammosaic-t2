@@ -153,6 +153,8 @@ Paths are under `sources/forge-first-project/` (branch `userstory/ff-10-email-si
 
 ## Spec Change Log
 
+- 2026-12-24, archive drift check (code wins): DESIGN.md gained `K2.2`, `K7.1`, `K7.2` and the disabled state of `K6.3`. Beyond the ticket's rules the code also normalises password and Display Name to NFC, collapses repeated spaces in a Display Name, requires a visible letter, number, symbol or punctuation mark in it, caps login input (email 254, password 1024 characters) and fails a request after 15 seconds. The ticket FF-10 was not updated (accepted risk).
+
 ## Review Triage Log
 
 ### 2026-12-24 — Review pass

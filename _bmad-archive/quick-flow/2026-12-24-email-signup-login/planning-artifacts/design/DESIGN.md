@@ -59,7 +59,8 @@ Base tokens not listed here (`surface-base`, `surface-raised`, `text-primary`, `
 
 ### Login page — error
 
-- `K2.1` **Form error** — `error-text` above the fields, `{typography.body}`, announced; the generic message only — (new)
+- `K2.1` **Form error** — `error-text` above the fields, `{typography.body}`, announced; for rejected credentials the generic message only — (new)
+- `K2.2` **Field error** — as `K5.1`, under Email or Password, for an empty or badly formed value: on submit, and for a filled Email field also on leaving it — (new)
 
 ### Login page — unsupported browser banner
 
@@ -82,7 +83,12 @@ Base tokens not listed here (`surface-base`, `surface-raised`, `text-primary`, `
 
 - `K6.1` **Screen** — as `K1.1`, content in one `panel` — (new)
 - `K6.2` **Display Name** — plain heading, `{typography.title}` — (new)
-- `K6.3` **Log out** — `button-secondary`, `{typography.body}`, `{colors.text-primary}` — (new)
+- `K6.3` **Log out** — `button-secondary`, `{typography.body}`, `{colors.text-primary}`; disabled while the request runs — (new)
+
+### Failed request — Login, Registration, Mode Select, session check
+
+- `K7.1` **Retry notice** — announced `error-text` "Something went wrong. Try again." with a `button-secondary` "Retry"; above the fields on Login and Registration (form input kept), above Log out on Mode Select — (new)
+- `K7.2` **Session-check failure screen** — as `K1.1`, one `panel` holding only `K7.1`, shown when a protected page cannot check the session on load — (new)
 
 ## Colors
 
