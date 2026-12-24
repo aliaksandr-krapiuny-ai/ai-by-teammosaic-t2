@@ -1,0 +1,23 @@
+_bmad-archive/quick-flow/2026-12-24-legal-pages-consent/ARCHIVE-MANIFEST.md
+  s_3880d094056c71::t_ddc28e4409f063 1-14
+_bmad-archive/quick-flow/2026-12-24-legal-pages-consent/implementation-artifacts/spec-ff-13-legal-pages-consent.md
+  s_3880d094056c71::t_e90d78cd8bbd27 118-119
+_bmad-archive/quick-flow/2026-12-24-legal-pages-consent/planning-artifacts/ff-13-drift-resolutions.md
+  s_3880d094056c71::t_fe930faa5163e2 1-22
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "8f149ac60916e5c63ee5292557ab7a0b299b441b",
+  "prompts": {},
+  "sessions": {
+    "s_3880d094056c71": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "84405eaa-926e-4f51-b529-45006aeda8de",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "Kiryl Hlazkou <kiryl.hlazkou@ventionteams.com>"
+    }
+  }
+}
