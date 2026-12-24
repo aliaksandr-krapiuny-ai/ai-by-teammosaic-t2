@@ -32,7 +32,7 @@ context:
 - Every address and secret comes from environment variables; no secret is committed; setup never overwrites an existing `.env`.
 - API and web app share one origin (static files in start mode, Vite proxy in dev mode).
 - API scripts run on Windows and macOS.
-- Tests use an in-memory PGlite and never open the game database folder.
+- Tests use a temporary PGlite (in memory, or in a temporary folder) and never open the game database folder.
 
 **Never:** Accounts, login, email, Google sign-in, gameplay, Playwright, Docker, a database or mail server, a UI component library.
 

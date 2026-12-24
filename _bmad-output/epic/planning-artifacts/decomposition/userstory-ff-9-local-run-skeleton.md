@@ -37,7 +37,7 @@ source_documents:
 - `npm run setup` checks the version, creates the database folder, applies migrations and writes an example configuration file. `npm start` starts the API.
 - Every address and secret comes from configuration (environment variables); no secret is committed.
 - A web app shell that shows "Desktop browser required (min 1280×720)" on phones, tablets and smaller viewports, and a dismissible, non-blocking banner in unsupported browsers (supported: latest two major versions of Chrome, Edge, Firefox on Windows and macOS, Safari on macOS).
-- An automated test setup (Vitest) that runs against a separate in-memory test database.
+- An automated test setup (Vitest) that runs against a separate temporary test database (in memory, or in a temporary folder), never the game database.
 
 ## Acceptance criteria
 
