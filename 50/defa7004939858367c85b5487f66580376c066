@@ -1,0 +1,25 @@
+_bmad-output/userstory/planning-artifacts/design/DESIGN.md
+  s_3880d094056c71::t_e106898ec537b9 1-96
+_bmad-output/userstory/planning-artifacts/design/.memlog.md
+  s_3880d094056c71::t_e106898ec537b9 3,10-11
+  s_3880d094056c71::t_88fcecf74a0473 1-2,4-9
+_bmad-output/userstory/planning-artifacts/design/.working/completeness-pass.md
+  s_3880d094056c71::t_e106898ec537b9 33-41
+  s_3880d094056c71::t_bd193d23195e68 1-32
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "50defa7004939858367c85b5487f66580376c066",
+  "prompts": {},
+  "sessions": {
+    "s_3880d094056c71": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "84405eaa-926e-4f51-b529-45006aeda8de",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "Kiryl Hlazkou <kiryl.hlazkou@ventionteams.com>"
+    }
+  }
+}
