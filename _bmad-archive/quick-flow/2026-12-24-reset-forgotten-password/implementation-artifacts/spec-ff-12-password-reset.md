@@ -137,6 +137,8 @@ Paths in this section and below are in the code repository `sources/forge-first-
 
 ## Spec Change Log
 
+- 2026-12-24 (archive drift check, code wins): a successful reset also voids the Account's other reset links and its verify links; a dead link with a weak password shows the password error first; reset requests have no rate limit until FF-16; a login with the old password that overlaps a reset is refused.
+
 ## Review Triage Log
 
 ### 2026-12-24 — Review pass
