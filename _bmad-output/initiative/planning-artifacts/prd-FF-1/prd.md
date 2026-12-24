@@ -508,7 +508,7 @@ Desktop web browser only (FF-1), keyboard input. Release 1 runs locally on one m
 ### 9.3 Release Phases (roadmap)
 
 - **Release 1 (local MVP):** see §9.1.
-- **Public Release:** hosts the game on the internet and adds what §9.2 moves to it. It starts with an empty database: no Release 1 Account, score or acceptance is carried over (D-31). Its gates are the Release 1 exit criteria (§9.1), OQ-15b and OQ-16.
+- **Public Release:** hosts the game on the internet and adds what §9.2 moves to it. It starts with an empty database: no Release 1 Account, score or acceptance is carried over (D-31). Its gates are its launch gates (D-26), OQ-15b, OQ-16 and OQ-18, and QA of the features it contains with no open critical or high bugs; it does not wait for the whole of Release 1 (D-36).
 - **Later Release Phases:** add further Levels in contiguous blocks until Level 100, each a content and data release (NFR-MNT-1). Block size and cadence are to be decided (OQ-13).
 - **Later hardening, reviewed after the Public Release based on usage:**
   - server-authoritative anti-cheat for top-100 scores;
@@ -576,6 +576,8 @@ Desktop web browser only (FF-1), keyboard input. Release 1 runs locally on one m
 | D-32 | The dev team acts as Admin for moderation, Account deletion and data requests. | 2026-12-18 | OQ-15a |
 | D-33 | The dev team performs the AI-asset licensing and cultural-sensitivity reviews (NFR-LEG-1, NFR-LEG-3). | 2026-12-18 | OQ-16 (who reviews) |
 | D-34 | The dev team creates and owns the Google Cloud project and the OAuth client for Google sign-in (FR-3). | 2026-12-18 | OQ-17 |
+| D-35 | Release 1 runs without Docker: Node.js, PostgreSQL and the mail catcher are installed directly on the machine. | 2026-12-24 | Change proposal 2026-12-24 |
+| D-36 | The Public Release runs on free-tier hosting, is open to anyone, and may follow the first playable version without waiting for all of Release 1. All its launch gates still apply before it opens. | 2026-12-24 | Change proposal 2026-12-24 |
 
 ### 11.2 Open Questions
 
@@ -583,6 +585,7 @@ Desktop web browser only (FF-1), keyboard input. Release 1 runs locally on one m
 - **OQ-15 (legal):**
   - **OQ-15b (legal):** Who is the legal/DPO contact for the Privacy Notice, Terms and the analytics and cookie basis? *Blocks the Public Release, not Release 1 or decomposition.*
 - **OQ-16 (approved AI tools):** Which AI tools are approved for commercial-use assets? The reviewer is decided (D-33). *Blocks the Public Release, not Release 1 or decomposition.*
+- **OQ-18 (free hosting):** Free tiers sleep when idle and stop at their limits. Which values replace NFR-REL-2 (99.5%) and the response-time targets while hosting is free? Does Vention allow personal data of players on a free third-party service, in an EU region? *Blocks the Public Release, not Release 1.*
 
 *Resolved, with the decision in the "Resolves" column of §11.1:* OQ-1 seasonality of modes · OQ-2 score on a resumed Run · OQ-3 email verification · OQ-4 Google linking to email Accounts · OQ-5 privacy regime and data rights · OQ-6 content after Level 100 · OQ-7 Leaderboard size · OQ-8 anti-cheat depth · OQ-9 monetization · OQ-10 UI languages · OQ-11 who produces art and audio · OQ-12 audience and hosting · OQ-14 how to restrict an internal release · OQ-15a who acts as Admin · OQ-17 Google OAuth client owner.
 

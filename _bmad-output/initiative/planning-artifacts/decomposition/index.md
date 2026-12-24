@@ -72,7 +72,7 @@ child_status:
 ## Decomposition Plan
 
 - **Frame:** by player outcome — each Epic is an outcome a Player or an Admin can see and demo on the Release 1 demo machine.
-- **Rationale:** every outcome needs several independently deliverable stories and more than a sprint, so all six are Epics and there are no direct PBIs. The local Release 1 setup (Docker Compose, repository) lands in the first story of `ff-3-player-accounts` instead of a technical Epic. Outcome boundaries follow the PRD features and the design surfaces, not FR numbering.
+- **Rationale:** every outcome needs several independently deliverable stories and more than a sprint, so all six are Epics and there are no direct PBIs. The local Release 1 setup (native installation scripts, repository) lands in the first story of `ff-3-player-accounts` instead of a technical Epic. Outcome boundaries follow the PRD features and the design surfaces, not FR numbering.
 - **Ordering rationale:** Accounts gate every screen (FR-5), so they come first. The gameplay engine comes next; Campaign progress and Skins both build on it and can run in parallel. The Leaderboard ranks the Best Scores that Campaign progress validates and saves. The Admin tool moderates Accounts, scores and the Leaderboard, so it comes last.
 
 ## Business Epics

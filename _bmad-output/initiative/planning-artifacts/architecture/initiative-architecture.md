@@ -20,6 +20,8 @@ The code repository `sources/forge-first-project` is empty, so every decision he
 
 **Scope change (product owner, 2026-12-18):** Release 1 (the MVP) is **local only** — no hosting, no cloud — and has **no bot check**. It replaces the public Release 1 of the PRD. This contradicts PRD D-14 (public on the internet), FR-26 and the bot-check criteria of FR-1 and FR-4, and NFR-REL-2 (availability), and affects the GDPR and legal launch gates (D-16, D-23, OQ-15, OQ-16). The PRD must be updated to match before this document is finalized. ADR3, ADR5, ADR8, ADR9, ADR10 and ADR13 record the local-only decisions.
 
+**Change (2026-12-24):** Release 1 runs without Docker (PRD D-35). The hosted Public Release uses free-tier hosting (D-36).
+
 ---
 
 ## ADR1: Overall system shape
@@ -34,7 +36,7 @@ Modular monolith API + static SPA game client + separate Admin SPA.
 
 ### Rationale
 
-Simplest to build, test and run for Release 1, and it runs as a few containers on one machine (ADR3). A Boss defeat updates Checkpoint, Banked Score and Best Score in one transaction (FR-15). Modules can be split out later if load requires it.
+Simplest to build, test and run for Release 1, and it runs as a few processes on one machine (ADR3). A Boss defeat updates Checkpoint, Banked Score and Best Score in one transaction (FR-15). Modules can be split out later if load requires it.
 
 ## ADR2: Game client technology
 
@@ -58,11 +60,11 @@ The language/runtime of the API, the primary database, and where the system is h
 
 ### Decision
 
-Release 1 (the MVP) runs locally only, with no hosting and no cloud: Node.js + TypeScript API, PostgreSQL and the static game and Admin apps run with Docker Compose on one machine and are reached at localhost. Cloud hosting is out of scope for Release 1.
+Release 1 (the MVP) runs locally only, with no hosting and no cloud: Node.js + TypeScript API, PostgreSQL and the static game and Admin apps run directly on one machine, without Docker, and are reached at localhost. PostgreSQL and Node.js are installed natively in pinned versions; the API serves the built game and Admin apps; one script starts the app and the mail catcher. All addresses and secrets come from configuration (environment variables), so a free-tier host can be used for the Public Release. Cloud hosting is out of scope for Release 1.
 
 ### Rationale
 
-Product owner decision (2026-12-18): the first MVP release is local, without hosting or clouds, and replaces the public Release 1 of the PRD. Docker Compose gives a one-command, reproducible setup on a laptop or demo machine with the same stack a later hosted release would use. This changes PRD D-14 and NFR-REL-2, and the PRD must be updated (see the Summary note).
+Product owner decision (2026-12-18): the first MVP release is local, without hosting or clouds, and replaces the public Release 1 of the PRD. A plain local installation is simpler for the team (2026-12-24). Pinned versions and written setup steps keep machines alike, and PostgreSQL stays the same when hosted. This changes PRD D-14 and NFR-REL-2, and the PRD must be updated (see the Summary note).
 
 ## ADR4: Player identity and sessions
 
@@ -128,11 +130,11 @@ The first load to an interactive Login page must take ≤ 3 s, and each mode's S
 
 ### Decision
 
-Static assets served locally by the game app's container (no CDN in Release 1), packaged as one asset pack per Holiday Mode (texture atlases and compressed audio) loaded when the mode is first chosen. Provenance records are kept as a manifest next to the assets in the repository.
+Static assets served locally by the API process (no CDN in Release 1), packaged as one asset pack per Holiday Mode (texture atlases and compressed audio) loaded when the mode is first chosen. Provenance records are kept as a manifest next to the assets in the repository.
 
 ### Rationale
 
-There is no CDN in the local-only Release 1 (ADR3), so assets are served by the game app itself. Per-mode packs keep a new mode a new pack (NFR-MNT-2), and the provenance record is reviewed with its asset (NFR-LEG-1).
+There is no CDN in the local-only Release 1 (ADR3), so assets are served by the application itself. Per-mode packs keep a new mode a new pack (NFR-MNT-2), and the provenance record is reviewed with its asset (NFR-LEG-1).
 
 ## ADR9: Bot-check provider
 
@@ -156,7 +158,7 @@ Verification, password reset and takeover notices are sent by email (FR-1, FR-4)
 
 ### Decision
 
-Release 1 sends all transactional email (verification, password reset) to a local mail catcher (for example Mailpit) that runs in the Docker Compose setup; testers read the emails in its web inbox. No real email is delivered in Release 1.
+Release 1 sends all transactional email (verification, password reset) to a local mail catcher (for example Mailpit) installed on the same machine (a single executable); testers read the emails in its web inbox. No real email is delivered in Release 1.
 
 ### Rationale
 
@@ -184,7 +186,7 @@ How code is organized in `sources/forge-first-project` (or more repositories), w
 
 ### Decision
 
-One monorepo, `sources/forge-first-project`, with workspaces: `apps/game`, `apps/admin`, `apps/api`, `packages/game-data`, `packages/shared`, plus the Docker Compose setup at its root.
+One monorepo, `sources/forge-first-project`, with workspaces: `apps/game`, `apps/admin`, `apps/api`, `packages/game-data`, `packages/shared`, plus the setup and start scripts and an example configuration file at its root.
 
 ### Rationale
 
@@ -198,7 +200,7 @@ Release 1 is public (D-14) and launch is blocked by the legal and asset reviews 
 
 ### Decision
 
-No public rollout in Release 1: the MVP is delivered as a local Docker Compose setup (ADR3) and shown and tested on one machine. Holiday Modes and Available Levels stay switchable in server configuration, so a mode whose Skin is not signed off (D-22) can stay hidden.
+No public rollout in Release 1: the MVP is delivered as a local installation (ADR3) and shown and tested on one machine. The Public Release follows as a second step on free-tier hosting (PRD D-36); the provider is chosen then, after checking current limits. Holiday Modes and Available Levels stay switchable in server configuration, so a mode whose Skin is not signed off (D-22) can stay hidden.
 
 ### Rationale
 
@@ -212,7 +214,7 @@ Raised by the local-only decision of ADR3. Google sign-in (FR-3) needs an OAuth 
 
 ### Decision
 
-Keep Google sign-in in Release 1. An OAuth client is registered in a Google Cloud project with an `http://localhost` redirect address; its client ID and secret are supplied through the local configuration of the Docker Compose setup, never committed. The machine running the MVP needs internet access for Google sign-in.
+Keep Google sign-in in Release 1. An OAuth client is registered in a Google Cloud project with an `http://localhost` redirect address; its client ID and secret are supplied through local configuration, never committed. The machine running the MVP needs internet access for Google sign-in.
 
 ### Rationale
 
