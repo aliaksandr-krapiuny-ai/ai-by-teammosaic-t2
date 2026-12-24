@@ -115,6 +115,8 @@ All paths under `sources/forge-first-project`.
 
 ## Spec Change Log
 
+- 2026-12-24 (archive drift check, code wins; ticket not written): accounts from before this story are not removed by code, the README describes the database reset; the age confirmation has no field of its own, the acceptance row (version, time) implies it; the Admin contact is a placeholder; the menu also moves with arrow keys.
+
 ## Review Triage Log
 
 ### 2026-12-24 — Review pass
