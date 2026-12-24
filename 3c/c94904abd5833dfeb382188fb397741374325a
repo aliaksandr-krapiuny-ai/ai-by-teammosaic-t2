@@ -1,0 +1,33 @@
+_bmad-output/epic/planning-artifacts/decomposition/userstory-ff-16-abuse-controls.md
+  s_a56e836cb13494::t_541373b5f27f55 36
+_bmad-output/epic/planning-artifacts/architecture/player-accounts-login-and-privacy-architecture.md
+  s_a56e836cb13494::t_541373b5f27f55 22,30,44,142,156
+_bmad-output/initiative/planning-artifacts/prd-FF-1/prd.md
+  s_a56e836cb13494::t_541373b5f27f55 5,579,581
+_bmad-output/epic/planning-artifacts/decomposition/userstory-ff-10-email-signup-and-login.md
+  s_a56e836cb13494::t_541373b5f27f55 34
+_bmad-output/epic/planning-artifacts/decomposition/userstory-ff-9-local-run-skeleton.md
+  s_a56e836cb13494::t_541373b5f27f55 35-37,40,44-45
+_bmad-output/epic/planning-artifacts/decomposition/userstory-ff-11-email-verification.md
+  s_a56e836cb13494::t_541373b5f27f55 34,38
+_bmad-output/initiative/planning-artifacts/architecture/initiative-architecture.md
+  s_a56e836cb13494::t_541373b5f27f55 23,63,67,161
+_bmad-output/initiative/planning-artifacts/prd-FF-1/.memlog.md
+  s_a56e836cb13494::t_541373b5f27f55 62
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "3cc94904abd5833dfeb382188fb397741374325a",
+  "prompts": {},
+  "sessions": {
+    "s_a56e836cb13494": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "09ce4122-d2bb-45ed-a3b4-2cdbf3197515",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "Kiryl Hlazkou <kiryl.hlazkou@ventionteams.com>"
+    }
+  }
+}
