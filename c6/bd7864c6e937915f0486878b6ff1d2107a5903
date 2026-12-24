@@ -1,0 +1,27 @@
+_bmad-output/userstory/implementation-artifacts/deferred-work.md
+  s_3880d094056c71::t_3fb92e4401f88a 1-5
+_bmad-output/userstory/implementation-artifacts/spec-ff-9-local-run-skeleton.md
+  s_3880d094056c71::t_4ffcc4f7be8e44 5
+  s_3880d094056c71::t_1be71b3b6cabcd 1-4,7-53,55-58,68-93,102-105,150-164
+  s_3880d094056c71::t_8256ee6960adfc 59-67
+  s_3880d094056c71::t_3fb92e4401f88a 98-100,106-149
+  s_3880d094056c71::t_55608d9c17d3d8 54
+  s_3880d094056c71::t_cee9c863334ec3 6,94-95
+  s_3880d094056c71::t_829ce1a4aed905 96-97,101
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c6bd7864c6e937915f0486878b6ff1d2107a5903",
+  "prompts": {},
+  "sessions": {
+    "s_3880d094056c71": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "84405eaa-926e-4f51-b529-45006aeda8de",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "Kiryl Hlazkou <kiryl.hlazkou@ventionteams.com>"
+    }
+  }
+}
