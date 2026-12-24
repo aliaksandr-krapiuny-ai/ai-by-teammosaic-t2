@@ -1,0 +1,19 @@
+_bmad-output/userstory/flow.json
+  s_56dac4ba467eb2::t_dfffbe642738aa 1-17
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "fca8983155235ef7d4a78cc2f22f524107d348bc",
+  "prompts": {},
+  "sessions": {
+    "s_56dac4ba467eb2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2e3c697d-2eb4-4289-bd39-9d2846b48948",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "Kiryl Hlazkou <kiryl.hlazkou@ventionteams.com>"
+    }
+  }
+}
