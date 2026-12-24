@@ -123,6 +123,8 @@ All paths are in the code repository `sources/forge-first-project`.
 
 ## Spec Change Log
 
+- 2026-12-24 (archive drift check, code wins): the cooldown applies to resends only; several links can be live and using one voids the others; the resend hint on Link expired shows to an unverified Player only; after a reload the countdown appears on the next press of Resend.
+
 ## Review Triage Log
 
 ### 2026-12-24 — Review pass

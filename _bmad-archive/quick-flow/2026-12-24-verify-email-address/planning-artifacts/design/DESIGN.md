@@ -25,7 +25,7 @@ No new tokens: every part uses the tokens FF-9 and FF-10 put into `theme.css`. E
 ### Mode Select — email sent, cooldown
 
 - `K2.1` **Status line** — plain text in the banner, announced politely, `{typography.body}`, `{colors.text-muted}`: "Email sent to the test inbox on this computer." after registration, "Email sent." after a resend — (new)
-- `K2.2` **Cooldown note** — plain text "You can resend in Ns." counting down from 60, `{colors.text-muted}`; not announced on every tick — (new)
+- `K2.2` **Cooldown note** — plain text "You can resend in Ns." counting down from 60, `{colors.text-muted}`; not announced on every tick; after a reload it appears on the next press of Resend, which the server refuses — (new)
 
 ### Mode Select — resend failed
 
@@ -45,7 +45,7 @@ No new tokens: every part uses the tokens FF-9 and FF-10 put into `theme.css`. E
 
 - `K6.1` **Message** — as `K5.1`, "This link has expired or was already used." — (new)
 - `K6.2` **Onward link** — as `K5.2`: "Log in to resend" without a session, "Continue" with one — (new)
-- `K6.3` **Resend hint** — with a session only, plain text "Resend the email from the banner on Mode Select.", `{colors.text-muted}` — (new)
+- `K6.3` **Resend hint** — for a logged-in unverified Player only, plain text "Resend the email from the banner on Mode Select.", `{colors.text-muted}` — (new)
 
 ### Verification landing — request failed
 
