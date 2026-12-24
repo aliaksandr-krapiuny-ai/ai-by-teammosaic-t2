@@ -32,17 +32,17 @@ source_documents:
 ## Deliverables
 
 - One monorepo with workspaces for the game web app, the Admin web app (empty placeholder), the API, shared types and game data.
-- A Node.js + TypeScript API (Fastify) connected to PostgreSQL through Drizzle with SQL migrations. The API serves the built web app; the development server proxies the API so both share one origin.
-- Written setup steps with pinned versions of Node.js, PostgreSQL and Mailpit, installed by hand. No Docker.
-- `npm run setup` checks versions, creates the database, applies migrations and writes an example configuration file. `npm start` starts the API, and Mailpit when it is installed; a missing Mailpit is a warning, not an error.
+- A Node.js + TypeScript API (Fastify) with an embedded PostgreSQL database (PGlite, data in a local folder) accessed through Drizzle with SQL migrations. The API serves the built web app; the development server proxies the API so both share one origin.
+- Written setup steps with a pinned version of Node.js, the only tool installed by hand. No Docker, no database server, no mail server.
+- `npm run setup` checks the version, creates the database folder, applies migrations and writes an example configuration file. `npm start` starts the API.
 - Every address and secret comes from configuration (environment variables); no secret is committed.
 - A web app shell that shows "Desktop browser required (min 1280×720)" on phones, tablets and smaller viewports, and a dismissible, non-blocking banner in unsupported browsers (supported: latest two major versions of Chrome, Edge, Firefox on Windows and macOS, Safari on macOS).
-- An automated test setup (Vitest) that runs against a separate test database.
+- An automated test setup (Vitest) that runs against a separate in-memory test database.
 
 ## Acceptance criteria
 
-- Given a machine with the pinned tools installed, when a developer follows the written steps and runs `npm run setup` and `npm start`, then the game page opens at a localhost address.
-- Given a wrong tool version, when `npm run setup` runs, then it stops with a message naming the tool and the expected version.
+- Given a machine with the pinned Node.js version installed, when a developer follows the written steps and runs `npm run setup` and `npm start`, then the game page opens at a localhost address.
+- Given a wrong Node.js version, when `npm run setup` runs, then it stops with a message naming the expected version.
 - Given a viewport smaller than 1280×720, when any page is opened, then the unsupported-device notice replaces it.
 - Given a fresh clone, when the tests run, then they use the test database and leave the game database untouched.
 

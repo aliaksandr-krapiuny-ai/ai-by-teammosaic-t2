@@ -31,11 +31,11 @@ source_documents:
 
 ## Deliverables
 
-- A verification email is sent to Mailpit on registration, with a single-use link valid for 24 hours; only a hash of the token is stored. After sending, the page says "Email sent to the test inbox on this computer."
+- On registration a verification email is saved to the mail folder (the test inbox) and its link is printed to the server console, with a single-use link valid for 24 hours; only a hash of the token is stored. After sending, the page says "Email sent to the test inbox on this computer."
 - Verification landing page that marks the Account Verified and shows "Email verified — play a mode to join the Leaderboard." (or "Email verified — you're on the Leaderboard." once the Player has a score above 0, or "Email verified." when hidden by moderation), then leads to Mode Select, or to the Login page without a session. Until scores and moderation exist, the Player counts as having no score and as not hidden; the other two messages are selected once those modules supply that data.
 - Link expired page: "This link has expired or was already used." A logged-out visitor gets "Log in to resend", leading to Login and then Mode Select with the banner; a logged-in Player is led to Mode Select to resend from the banner.
 - A banner on Mode Select for unverified Players, "Verify your email to join the Leaderboard.", with "Resend email", a 60-second cooldown ("You can resend in 60s.") and the confirmation "Email sent."
-- Setup and start now require Mailpit; end-to-end tests (Playwright) read the emails from it.
+- The mail folder and the delivery method come from configuration; end-to-end tests (Playwright) read the emails from the folder.
 
 ## Acceptance criteria
 

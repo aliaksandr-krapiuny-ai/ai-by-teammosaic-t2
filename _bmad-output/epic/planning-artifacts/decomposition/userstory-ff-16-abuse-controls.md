@@ -33,7 +33,7 @@ source_documents:
 
 - After 5 failed login attempts in a row for an email, further attempts are blocked for 15 minutes with "Too many attempts. Try again in 15 minutes or reset your password."
 - Registration, verification resend and reset requests are limited per email and per Account, answering "Too many requests. Try again later." Starting values, changeable in configuration: 5 per hour each.
-- Counters are stored in PostgreSQL with expiry and old rows are cleaned up. There are no per-IP limits and no bot check.
+- Counters are stored in the database with expiry and old rows are cleaned up. There are no per-IP limits and no bot check.
 - A profanity filter in the shared Display Name check, so it applies at registration and at Google onboarding, with "Please choose a different name."
 
 ## Acceptance criteria

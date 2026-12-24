@@ -19,7 +19,7 @@ inputDocuments:
 
 FF-3 is the gate to Vention Holiday Invaders: email and Google Accounts, sessions, password reset, access control, privacy rights and abuse limits, plus the local demo-machine setup. It is the first Epic with code, so it also lays the foundation that FF-4…FF-8 build on.
 
-The initiative architecture already fixes the stack (Node.js + TypeScript modular monolith, PostgreSQL, React, one monorepo), server-side sessions in PostgreSQL with an HttpOnly cookie, Mailpit for email, Google sign-in over OpenID Connect, and no Docker. This document does not reopen those decisions.
+The initiative architecture already fixes the stack (Node.js + TypeScript modular monolith, PostgreSQL, React, one monorepo), server-side sessions in PostgreSQL with an HttpOnly cookie, emails saved to a local folder, Google sign-in over OpenID Connect, and no Docker. This document does not reopen those decisions. In Release 1, PostgreSQL means PGlite, PostgreSQL embedded in the API process (PRD D-37).
 
 ---
 
@@ -27,7 +27,7 @@ The initiative architecture already fixes the stack (Node.js + TypeScript modula
 
 The decisions below stay as they are; only the order of work is simplified, so that a running product can be seen early. No Release 1 requirement is dropped.
 
-1. **First slice:** repository skeleton, database, `npm run setup` / `npm start`, email registration, login, logout and protected routes. Mailpit, Google, the fake Google provider and the end-to-end tests are not needed yet.
+1. **First slice:** repository skeleton, database, `npm run setup` / `npm start`, email registration, login, logout and protected routes. Email sending, Google, the fake Google provider and the end-to-end tests are not needed yet.
 2. **Then the game:** FF-4 can start on top of this slice.
 3. **Before Release 1 is done:** email verification, password reset, Google sign-in and onboarding, idle logout, rate limits and the profanity filter, legal pages and acceptance records, Account deletion.
 
@@ -41,7 +41,7 @@ Which HTTP framework the API uses, and how it reads and writes PostgreSQL and ch
 
 ### Decision
 
-Fastify for the HTTP API and Drizzle, with SQL migrations, for PostgreSQL access. Module boundaries inside the API are a short written rule that all Epics follow.
+Fastify for the HTTP API and Drizzle, with SQL migrations, for PostgreSQL access (PGlite in Release 1; a PostgreSQL server later, chosen by configuration). Module boundaries inside the API are a short written rule that all Epics follow.
 
 ### Rationale
 
@@ -139,7 +139,7 @@ The first Story delivers setup and one-command start without Docker (D-35). Whic
 
 ### Decision
 
-Cross-platform Node scripts. Pinned versions of Node.js, PostgreSQL and Mailpit are installed by hand following written steps. `npm run setup` checks versions, creates the database, applies migrations and writes the example configuration; `npm start` starts the API and Mailpit.
+Cross-platform Node scripts. Only a pinned version of Node.js is installed by hand, following written steps. `npm run setup` checks the version, creates the PGlite database folder, applies migrations and writes the example configuration; `npm start` starts the API, which saves emails to a local folder and prints their links to the console.
 
 ### Rationale
 
@@ -153,7 +153,7 @@ What automated tests run against. Google sign-in cannot be driven reliably by au
 
 ### Decision
 
-Vitest, a separate test database on a real local PostgreSQL, and Playwright end-to-end tests that read emails from Mailpit. The Google issuer address comes from configuration, so tests use a local fake provider; real Google is checked by hand. The issuer override must be impossible in a hosted release.
+Vitest, a separate in-memory PGlite database, and Playwright end-to-end tests that read emails from the mail folder. The Google issuer address comes from configuration, so tests use a local fake provider; real Google is checked by hand. The issuer override must be impossible in a hosted release.
 
 ### Rationale
 

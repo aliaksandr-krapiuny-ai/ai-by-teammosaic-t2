@@ -31,7 +31,7 @@ source_documents:
 
 ## Deliverables
 
-- Data model: an Account with email, optional password hash, Verified flag and Display Name, open to later additions such as purchases; server-side sessions in PostgreSQL referenced by an HttpOnly, SameSite session cookie that ends when the browser closes.
+- Data model: an Account with email, optional password hash, Verified flag and Display Name, open to later additions such as purchases; server-side sessions in the database referenced by an HttpOnly, SameSite session cookie that ends when the browser closes.
 - Registration form with email, password (show/hide and the hint "At least 8 characters. Avoid common passwords.") and Display Name (3–20 characters, unique ignoring case, availability checked when the field loses focus).
 - Passwords are stored only as Argon2id hashes and are checked against a common-password list.
 - Login page with email and password, one generic error "Email or password is incorrect.", and a Log out action.
