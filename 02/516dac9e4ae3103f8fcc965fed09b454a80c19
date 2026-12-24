@@ -1,0 +1,26 @@
+_bmad-output/initiative/planning-artifacts/decomposition/index.md
+  s_e4a6cd06fdbaf5::t_89e923ea0c0b9c 75
+_bmad-output/initiative/planning-artifacts/architecture/initiative-architecture.md
+  s_e4a6cd06fdbaf5::t_89e923ea0c0b9c 23-24,39,63,67,133,137,161,189,203,217
+_bmad-output/initiative/planning-artifacts/sprint-change-proposal-2026-12-24.md
+  s_e4a6cd06fdbaf5::t_f3a728493af1a0 5-6,8-33,35-101
+  s_e4a6cd06fdbaf5::t_89e923ea0c0b9c 1-4,7,34
+_bmad-output/initiative/planning-artifacts/prd-FF-1/prd.md
+  s_e4a6cd06fdbaf5::t_89e923ea0c0b9c 511,579-580,588
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "02516dac9e4ae3103f8fcc965fed09b454a80c19",
+  "prompts": {},
+  "sessions": {
+    "s_e4a6cd06fdbaf5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9ef951b6-dc4b-4a67-88e9-5f2a9160452d",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "Kiryl Hlazkou <kiryl.hlazkou@ventionteams.com>"
+    }
+  }
+}
