@@ -1,0 +1,22 @@
+_bmad-output/userstory/implementation-artifacts/spec-ff-20-power-ups-and-bonus-targets.md
+  s_3880d094056c71::t_ea984158caa86d 1-4,7,9-15,33-111,155-160
+  s_3880d094056c71::t_f2d055b8702b67 5,8,16-32,112-154,161-185
+  s_3880d094056c71::t_352c31b299f597 6
+  s_3880d094056c71::t_c4868fe4ce13df 186-188
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e1bafc54293587a77d3af08043e79c35079c456d",
+  "prompts": {},
+  "sessions": {
+    "s_3880d094056c71": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "84405eaa-926e-4f51-b529-45006aeda8de",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "Kiryl Hlazkou <kiryl.hlazkou@ventionteams.com>"
+    }
+  }
+}
