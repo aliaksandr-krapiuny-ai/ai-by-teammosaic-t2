@@ -5,7 +5,7 @@ created: '2026-12-28'
 status: 'done'
 baseline_revision: '8516fa54b17f96279d58fd1a8c2bf2b016dcac4b'
 review_loop_iteration: 0
-followup_review_recommended: false
+followup_review_recommended: true
 context:
   - '{project-root}/_bmad-output/userstory/planning-artifacts/design/DESIGN.md'
   - '{project-root}/_bmad-output/initiative/planning-artifacts/design/EXPERIENCE.md'
