@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>FF-9 states</title>
+<style>body{margin:0;padding:24px;background:#777;font:16px/1.5 system-ui,sans-serif}
+h2{font-size:16px;color:#fff}.screen{background:#0F1530;color:#F5F7FF;border:1px solid #000;margin-bottom:24px}
+.notice{height:360px;width:300px;display:flex;align-items:center;justify-content:center;padding:32px;box-sizing:border-box;text-align:center}
+.notice h1{font-size:28px;font-weight:600;line-height:1.3;margin:0}.page{min-height:240px;max-width:900px;padding:16px}
+.banner{display:flex;gap:16px;align-items:center;justify-content:space-between;background:#1C2547;border:1px solid #FFD166;border-radius:8px;padding:16px}
+button{background:none;border:0;color:#F5F7FF;font:inherit;padding:8px;cursor:pointer}button:focus-visible{outline:2px solid #FFD166}</style>
+<h2>1. Unsupported device notice (phone, tablet or viewport below 1280×720)</h2>
+<div class="screen notice"><h1>Desktop browser required (min 1280×720)</h1></div>
+<h2>2. Unsupported browser banner</h2>
+<div class="screen page"><div class="banner"><span>This browser isn't fully supported. For the best experience use the latest Chrome, Edge, Firefox or Safari.</span><button aria-label="Dismiss" onclick="this.parentElement.hidden=true">✕</button></div></div>
+</html>

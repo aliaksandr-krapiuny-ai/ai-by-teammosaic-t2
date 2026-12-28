@@ -20,7 +20,7 @@ The code repository `sources/forge-first-project` is empty, so every decision he
 
 **Scope change (product owner, 2026-12-18):** Release 1 (the MVP) is **local only** — no hosting, no cloud — and has **no bot check**. It replaces the public Release 1 of the PRD. This contradicts PRD D-14 (public on the internet), FR-26 and the bot-check criteria of FR-1 and FR-4, and NFR-REL-2 (availability), and affects the GDPR and legal launch gates (D-16, D-23, OQ-15, OQ-16). The PRD must be updated to match before this document is finalized. ADR3, ADR5, ADR8, ADR9, ADR10 and ADR13 record the local-only decisions.
 
-**Change (2026-12-24):** Release 1 runs without Docker (PRD D-35). The hosted Public Release uses free-tier hosting (D-36).
+**Change (2026-12-24):** Release 1 runs without Docker (PRD D-35). The hosted Public Release uses free-tier hosting (D-36). Release 1 is lightweight (D-37): embedded PGlite instead of an installed PostgreSQL server, and emails saved to a folder instead of a mail catcher.
 
 ---
 
@@ -60,11 +60,11 @@ The language/runtime of the API, the primary database, and where the system is h
 
 ### Decision
 
-Release 1 (the MVP) runs locally only, with no hosting and no cloud: Node.js + TypeScript API, PostgreSQL and the static game and Admin apps run directly on one machine, without Docker, and are reached at localhost. PostgreSQL and Node.js are installed natively in pinned versions; the API serves the built game and Admin apps; one script starts the app and the mail catcher. All addresses and secrets come from configuration (environment variables), so a free-tier host can be used for the Public Release. Cloud hosting is out of scope for Release 1.
+Release 1 (the MVP) runs locally only, with no hosting and no cloud: Node.js + TypeScript API, PostgreSQL and the static game and Admin apps run directly on one machine, without Docker, and are reached at localhost. Only Node.js is installed, in a pinned version; PostgreSQL runs embedded in the API process (PGlite) with its data in a local folder; the API serves the built game and Admin apps; one script starts the app. All addresses and secrets come from configuration (environment variables), so a free-tier host can be used for the Public Release. Cloud hosting is out of scope for Release 1.
 
 ### Rationale
 
-Product owner decision (2026-12-18): the first MVP release is local, without hosting or clouds, and replaces the public Release 1 of the PRD. A plain local installation is simpler for the team (2026-12-24). Pinned versions and written setup steps keep machines alike, and PostgreSQL stays the same when hosted. This changes PRD D-14 and NFR-REL-2, and the PRD must be updated (see the Summary note).
+Product owner decision (2026-12-18): the first MVP release is local, without hosting or clouds, and replaces the public Release 1 of the PRD. A plain local installation is simpler for the team (2026-12-24). Pinned versions and written setup steps keep machines alike. PGlite keeps the PostgreSQL dialect, so moving to a PostgreSQL server when hosted changes configuration, not the schema or queries (D-37). This changes PRD D-14 and NFR-REL-2, and the PRD must be updated (see the Summary note).
 
 ## ADR4: Player identity and sessions
 
@@ -158,7 +158,7 @@ Verification, password reset and takeover notices are sent by email (FR-1, FR-4)
 
 ### Decision
 
-Release 1 sends all transactional email (verification, password reset) to a local mail catcher (for example Mailpit) installed on the same machine (a single executable); testers read the emails in its web inbox. No real email is delivered in Release 1.
+Release 1 saves all transactional email (verification, password reset) as files in a local folder, the test inbox, and prints the link to the server console; testers read the emails there. No real email is delivered in Release 1 (D-37). The delivery method comes from configuration.
 
 ### Rationale
 

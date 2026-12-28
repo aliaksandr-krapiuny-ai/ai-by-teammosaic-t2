@@ -2,7 +2,7 @@
 title: Vention Holiday Invaders
 status: final
 created: 2026-12-14
-updated: 2026-12-18
+updated: 2026-12-24
 tracker_id: "FF-1"
 ticket: "FF-2"
 ---
@@ -576,8 +576,9 @@ Desktop web browser only (FF-1), keyboard input. Release 1 runs locally on one m
 | D-32 | The dev team acts as Admin for moderation, Account deletion and data requests. | 2026-12-18 | OQ-15a |
 | D-33 | The dev team performs the AI-asset licensing and cultural-sensitivity reviews (NFR-LEG-1, NFR-LEG-3). | 2026-12-18 | OQ-16 (who reviews) |
 | D-34 | The dev team creates and owns the Google Cloud project and the OAuth client for Google sign-in (FR-3). | 2026-12-18 | OQ-17 |
-| D-35 | Release 1 runs without Docker: Node.js, PostgreSQL and the mail catcher are installed directly on the machine. | 2026-12-24 | Change proposal 2026-12-24 |
+| D-35 | Release 1 runs without Docker: Node.js, PostgreSQL and the mail catcher are installed directly on the machine. Installation part replaced by D-37. | 2026-12-24 | Change proposal 2026-12-24 |
 | D-36 | The Public Release runs on free-tier hosting, is open to anyone, and may follow the first playable version without waiting for all of Release 1. All its launch gates still apply before it opens. | 2026-12-24 | Change proposal 2026-12-24 |
+| D-37 | Release 1 is a lightweight version and needs only Node.js on the machine. The database is embedded in the application (PGlite) instead of an installed PostgreSQL server, and emails are saved to a folder instead of going to a mail catcher; that folder is the test inbox. A PostgreSQL server and real email delivery come with the Public Release. Replaces the installation part of D-35; Release 1 still runs without Docker. | 2026-12-24 | Product owner |
 
 ### 11.2 Open Questions
 
