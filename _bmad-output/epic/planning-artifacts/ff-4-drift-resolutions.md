@@ -47,3 +47,9 @@ Decided by the user on 2026-12-28 (Epic architecture, "Product decisions" and "R
 - FF-4 ticket re-read before publishing the user stories: the description still carries the old requirements listed above (login required, 4 Cover Shields, M as the only audio key). No Surface was written.
 - The headless safeguard returns Block on a pending write-back. Publication proceeded on the user's request to create the stories ("да, заведи story в YouTrack и отправь ветку"); editing the FF-4 ticket was not authorized. The user was not asked to accept this risk separately.
   Write-back: pending — FF-4 (ticket).
+
+## 2026-12-28 — FF-4 ticket update
+
+- The user approved fixing the FF-4 ticket. Its description now matches the decisions above (written through `update_ticket`, read back identical). This resolves every "Pending — FF-4 (ticket)" write-back above.
+  Write-back: written — FF-4 (ticket).
+- Write-backs to other Surfaces (parent PRD, experience spec, FF-5 Epic PRD and ticket, initiative architecture) stay pending.
