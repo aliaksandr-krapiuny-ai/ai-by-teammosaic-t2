@@ -1,0 +1,35 @@
+_bmad-output/epic/planning-artifacts/decomposition/userstory-05-pause-quit-and-end-screens.md
+  s_3880d094056c71::t_4723079f6c1958 1-51
+_bmad-output/epic/planning-artifacts/decomposition/userstory-01-playable-christmas-game.md
+  s_3880d094056c71::t_4723079f6c1958 1-53
+_bmad-output/epic/planning-artifacts/decomposition/validation-report.md
+  s_3880d094056c71::t_4723079f6c1958 1-48
+_bmad-output/initiative/planning-artifacts/decomposition/epic-ff-4-core-gameplay.md
+  s_3880d094056c71::t_8f5918ab558a3b 13,20-21,30-31,39-41,49,51,53-54,58,64,70-72,77-78,97,104-105,115,129,138-139,147-148,184,190-191
+_bmad-output/epic/planning-artifacts/decomposition/index.md
+  s_3880d094056c71::t_4723079f6c1958 1-142
+_bmad-output/epic/planning-artifacts/ff-4-drift-resolutions.md
+  s_3880d094056c71::t_8f5918ab558a3b 1-43
+_bmad-output/epic/planning-artifacts/decomposition/userstory-03-power-ups-and-bonus-targets.md
+  s_3880d094056c71::t_4723079f6c1958 1-50
+_bmad-output/epic/planning-artifacts/decomposition/userstory-02-holidays-and-sound.md
+  s_3880d094056c71::t_4723079f6c1958 1-48
+_bmad-output/epic/planning-artifacts/decomposition/userstory-04-new-enemies-bosses-and-bonus-levels.md
+  s_3880d094056c71::t_4723079f6c1958 1-49
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f644627d5485f389fc0b73a45fc119b8e4f1a0c5",
+  "prompts": {},
+  "sessions": {
+    "s_3880d094056c71": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "84405eaa-926e-4f51-b529-45006aeda8de",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "Kiryl Hlazkou <kiryl.hlazkou@ventionteams.com>"
+    }
+  }
+}
