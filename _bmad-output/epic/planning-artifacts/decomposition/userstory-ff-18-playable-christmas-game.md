@@ -1,23 +1,23 @@
 ---
-id: "playable-christmas-game"
+id: "ff-18-playable-christmas-game"
 title: "Playable Christmas game"
 kind: pbi
 type: "User Story"
-status: "approved"
+status: "published"
 parent_kind: "epic"
-parent_tracker_id: ""
-parent_tracker_url: ""
-tracker_id: ""
-tracker_url: ""
+parent_tracker_id: "FF-4"
+parent_tracker_url: "https://forge-first-project.youtrack.cloud/issue/FF-4"
+tracker_id: "FF-18"
+tracker_url: "https://forge-first-project.youtrack.cloud/issue/FF-18"
 created_at: "2026-12-28T00:00:00Z"
 last_updated: "2026-12-28"
-last_synced: ""
+last_synced: "2026-12-28T09:18:51Z"
 source_documents:
   - path: "_bmad-output/initiative/planning-artifacts/decomposition/epic-ff-4-core-gameplay.md"
     kind: "epic-prd"
 ---
 
-# PBI playable-christmas-game: Playable Christmas game
+# PBI ff-18-playable-christmas-game: Playable Christmas game
 
 ## Parent
 

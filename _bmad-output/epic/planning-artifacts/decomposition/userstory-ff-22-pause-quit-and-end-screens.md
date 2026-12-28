@@ -1,23 +1,23 @@
 ---
-id: "pause-quit-and-end-screens"
+id: "ff-22-pause-quit-and-end-screens"
 title: "Pause, Quit and end screens"
 kind: pbi
 type: "User Story"
-status: "approved"
+status: "published"
 parent_kind: "epic"
-parent_tracker_id: ""
-parent_tracker_url: ""
-tracker_id: ""
-tracker_url: ""
+parent_tracker_id: "FF-4"
+parent_tracker_url: "https://forge-first-project.youtrack.cloud/issue/FF-4"
+tracker_id: "FF-22"
+tracker_url: "https://forge-first-project.youtrack.cloud/issue/FF-22"
 created_at: "2026-12-28T00:00:00Z"
 last_updated: "2026-12-28"
-last_synced: ""
+last_synced: "2026-12-28T09:20:32Z"
 source_documents:
   - path: "_bmad-output/initiative/planning-artifacts/decomposition/epic-ff-4-core-gameplay.md"
     kind: "epic-prd"
 ---
 
-# PBI pause-quit-and-end-screens: Pause, Quit and end screens
+# PBI ff-22-pause-quit-and-end-screens: Pause, Quit and end screens
 
 ## Parent
 
@@ -42,7 +42,7 @@ source_documents:
 
 ## Depends on
 
-- new-enemies-bosses-and-bonus-levels
+- [FF-21](https://forge-first-project.youtrack.cloud/issue/FF-21)
 
 ## References
 

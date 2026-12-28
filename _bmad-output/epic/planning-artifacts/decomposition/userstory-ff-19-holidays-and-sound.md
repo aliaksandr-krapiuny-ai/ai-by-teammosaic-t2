@@ -1,23 +1,23 @@
 ---
-id: "holidays-and-sound"
+id: "ff-19-holidays-and-sound"
 title: "Three holidays and sound"
 kind: pbi
 type: "User Story"
-status: "approved"
+status: "published"
 parent_kind: "epic"
-parent_tracker_id: ""
-parent_tracker_url: ""
-tracker_id: ""
-tracker_url: ""
+parent_tracker_id: "FF-4"
+parent_tracker_url: "https://forge-first-project.youtrack.cloud/issue/FF-4"
+tracker_id: "FF-19"
+tracker_url: "https://forge-first-project.youtrack.cloud/issue/FF-19"
 created_at: "2026-12-28T00:00:00Z"
 last_updated: "2026-12-28"
-last_synced: ""
+last_synced: "2026-12-28T09:19:14Z"
 source_documents:
   - path: "_bmad-output/initiative/planning-artifacts/decomposition/epic-ff-4-core-gameplay.md"
     kind: "epic-prd"
 ---
 
-# PBI holidays-and-sound: Three holidays and sound
+# PBI ff-19-holidays-and-sound: Three holidays and sound
 
 ## Parent
 
@@ -39,7 +39,7 @@ source_documents:
 
 ## Depends on
 
-- playable-christmas-game
+- [FF-18](https://forge-first-project.youtrack.cloud/issue/FF-18)
 
 ## References
 

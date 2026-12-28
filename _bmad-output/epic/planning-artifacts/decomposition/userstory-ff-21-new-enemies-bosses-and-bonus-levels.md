@@ -1,23 +1,23 @@
 ---
-id: "new-enemies-bosses-and-bonus-levels"
+id: "ff-21-new-enemies-bosses-and-bonus-levels"
 title: "New Enemies, Bosses and bonus Levels"
 kind: pbi
 type: "User Story"
-status: "approved"
+status: "published"
 parent_kind: "epic"
-parent_tracker_id: ""
-parent_tracker_url: ""
-tracker_id: ""
-tracker_url: ""
+parent_tracker_id: "FF-4"
+parent_tracker_url: "https://forge-first-project.youtrack.cloud/issue/FF-4"
+tracker_id: "FF-21"
+tracker_url: "https://forge-first-project.youtrack.cloud/issue/FF-21"
 created_at: "2026-12-28T00:00:00Z"
 last_updated: "2026-12-28"
-last_synced: ""
+last_synced: "2026-12-28T09:20:06Z"
 source_documents:
   - path: "_bmad-output/initiative/planning-artifacts/decomposition/epic-ff-4-core-gameplay.md"
     kind: "epic-prd"
 ---
 
-# PBI new-enemies-bosses-and-bonus-levels: New Enemies, Bosses and bonus Levels
+# PBI ff-21-new-enemies-bosses-and-bonus-levels: New Enemies, Bosses and bonus Levels
 
 ## Parent
 
@@ -40,7 +40,7 @@ source_documents:
 
 ## Depends on
 
-- power-ups-and-bonus-targets
+- [FF-20](https://forge-first-project.youtrack.cloud/issue/FF-20)
 
 ## References
 
